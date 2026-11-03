@@ -1,0 +1,606 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  .demo-wrap {
+    min-height: 620px;
+    background: linear-gradient(135deg, #0a4a6e 0%, #0d6e8a 30%, #1a9aa0 60%, #0e7a6e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .demo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 50% at 20% 30%, rgba(255,255,255,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 80% 70%, rgba(255,255,255,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 30% 40% at 60% 20%, rgba(255,255,255,0.06) 0%, transparent 40%);
+  }
+
+  .water-ripple {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    animation: ripple 6s infinite linear;
+  }
+  .water-ripple:nth-child(1) { width: 200px; height: 200px; top: -50px; left: -50px; animation-delay: 0s; }
+  .water-ripple:nth-child(2) { width: 300px; height: 300px; bottom: -80px; right: -80px; animation-delay: 2s; }
+  .water-ripple:nth-child(3) { width: 150px; height: 150px; top: 40%; left: 10%; animation-delay: 4s; }
+
+  @keyframes ripple {
+    0% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.1); opacity: 0.1; }
+    100% { transform: scale(1); opacity: 0.3; }
+  }
+
+  .chat-window {
+    width: 360px;
+    height: 560px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border-radius: 28px;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 
+      0 8px 32px rgba(0,0,0,0.2),
+      inset 0 1px 0 rgba(255,255,255,0.4),
+      inset 0 -1px 0 rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+    animation: floatIn 0.8s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .chat-header {
+    padding: 18px 20px 14px;
+    background: rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    backdrop-filter: blur(20px);
+  }
+
+  .avatar-wrap {
+    position: relative;
+  }
+
+  .avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f8c8d4, #fde8c8);
+    border: 2px solid rgba(255,255,255,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    overflow: hidden;
+  }
+
+  .avatar svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  .online-dot {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 11px;
+    height: 11px;
+    background: #4ade80;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.8);
+    animation: pulse-dot 2s infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.4); }
+    50% { box-shadow: 0 0 0 4px rgba(74,222,128,0); }
+  }
+
+  .header-info h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.95);
+    letter-spacing: 0.01em;
+  }
+
+  .header-info p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 1px;
+  }
+
+  .header-badge {
+    margin-left: auto;
+    background: rgba(74,222,128,0.2);
+    border: 1px solid rgba(74,222,128,0.4);
+    color: #4ade80;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scrollbar-width: none;
+  }
+  .chat-messages::-webkit-scrollbar { display: none; }
+
+  .msg {
+    display: flex;
+    gap: 8px;
+    animation: msgIn 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    opacity: 0;
+  }
+
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg.bot { align-items: flex-end; }
+  .msg.user { flex-direction: row-reverse; }
+
+  .msg-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f8c8d4, #fde8c8);
+    border: 1px solid rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .msg-avatar svg { width: 28px; height: 28px; }
+
+  .bubble {
+    max-width: 220px;
+    padding: 10px 13px;
+    border-radius: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    position: relative;
+  }
+
+  .msg.bot .bubble {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.95);
+    border-bottom-left-radius: 6px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+
+  .msg.user .bubble {
+    background: rgba(255,255,255,0.9);
+    color: #1a3a4a;
+    border-bottom-right-radius: 6px;
+    font-weight: 500;
+  }
+
+  .msg-time {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 3px;
+    padding: 0 4px;
+    align-self: flex-end;
+  }
+
+  .typing-bubble {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 18px;
+    border-bottom-left-radius: 6px;
+    padding: 12px 16px;
+    display: none;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .typing-bubble.show { display: flex; }
+
+  .typing-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.7);
+    animation: typingBounce 1.2s infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30% { transform: translateY(-5px); opacity: 1; }
+  }
+
+  .quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 14px 10px;
+  }
+
+  .qr-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.85);
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 5px 11px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(10px);
+  }
+
+  .qr-btn:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.4);
+    transform: translateY(-1px);
+  }
+
+  .chat-input-wrap {
+    padding: 12px 14px 16px;
+    background: rgba(255,255,255,0.06);
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 24px;
+    padding: 6px 8px 6px 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+
+  .chat-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: rgba(255,255,255,0.9);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+  }
+
+  .chat-input::placeholder { color: rgba(255,255,255,0.4); }
+
+  .send-btn {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .send-btn:hover { background: white; transform: scale(1.05); }
+
+  .send-btn svg { width: 14px; height: 14px; }
+
+  .powered {
+    text-align: center;
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .store-preview {
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 180px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(30px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 16px;
+    z-index: 5;
+    animation: slideInLeft 1s cubic-bezier(0.34,1.56,0.64,1) 0.3s both;
+  }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateY(-50%) translateX(-20px); }
+    to { opacity: 1; transform: translateY(-50%) translateX(0); }
+  }
+
+  .store-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  .store-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .store-stat {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 12px;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+  }
+  .stat-lbl {
+    font-size: 9px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px) {
+    .store-preview { display: none; }
+    .chat-window { width: 320px; }
+  }
+</style>
+
+<div class="demo-wrap">
+  <div class="water-ripple"></div>
+  <div class="water-ripple"></div>
+  <div class="water-ripple"></div>
+
+  <div class="store-preview">
+    <div class="store-label">Live Demo</div>
+    <div class="store-name">Big Sun</div>
+    <div class="store-stat">Shopify Store</div>
+    <div style="height:1px;background:rgba(255,255,255,0.1);margin:8px 0;"></div>
+    <div class="stat-row">
+      <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-lbl">Support</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">AI</div>
+        <div class="stat-lbl">Powered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">Free</div>
+        <div class="stat-lbl">Setup</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-window">
+    <div class="chat-header">
+      <div class="avatar-wrap">
+        <div class="avatar">
+          <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="42" height="42" fill="url(#grad1)"/>
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="42" y2="42">
+                <stop offset="0%" stop-color="#fce4ec"/>
+                <stop offset="100%" stop-color="#f8bbd0"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="21" cy="15" rx="8" ry="8.5" fill="#c2856a"/>
+            <ellipse cx="21" cy="15" rx="6.5" ry="7" fill="#d4a088"/>
+            <ellipse cx="18.5" cy="14" rx="1.2" ry="1.4" fill="#5c3d2e"/>
+            <ellipse cx="23.5" cy="14" rx="1.2" ry="1.4" fill="#5c3d2e"/>
+            <path d="M19 17.5 Q21 19 23 17.5" stroke="#a0522d" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+            <path d="M13 13 Q14 8 21 7 Q28 8 29 13" fill="#5c3d2e"/>
+            <path d="M13 14 Q12 11 14 10" stroke="#5c3d2e" stroke-width="1.5" fill="none"/>
+            <path d="M29 14 Q30 11 28 10" stroke="#5c3d2e" stroke-width="1.5" fill="none"/>
+            <ellipse cx="21" cy="33" rx="12" ry="9" fill="#7986cb"/>
+            <ellipse cx="21" cy="24" rx="5" ry="3" fill="#e8a598"/>
+          </svg>
+        </div>
+        <div class="online-dot"></div>
+      </div>
+      <div class="header-info">
+        <h3>Anne</h3>
+        <p>Shopping Assistant</p>
+      </div>
+      <div class="header-badge">Online</div>
+    </div>
+
+    <div class="chat-messages" id="messages">
+      <div class="msg bot" style="animation-delay:0.3s">
+        <div class="msg-avatar">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" fill="#f8c8d4" rx="14"/>
+            <ellipse cx="14" cy="10" rx="5" ry="5.5" fill="#c2856a"/>
+            <ellipse cx="14" cy="10" rx="4" ry="4.5" fill="#d4a088"/>
+            <ellipse cx="12.2" cy="9.2" rx="0.8" ry="0.9" fill="#5c3d2e"/>
+            <ellipse cx="15.8" cy="9.2" rx="0.8" ry="0.9" fill="#5c3d2e"/>
+            <path d="M12.5 11.5 Q14 12.5 15.5 11.5" stroke="#a0522d" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+            <path d="M9 8.5 Q9.5 5.5 14 5 Q18.5 5.5 19 8.5" fill="#5c3d2e"/>
+            <ellipse cx="14" cy="21" rx="8" ry="6" fill="#7986cb"/>
+            <ellipse cx="14" cy="16" rx="3.5" ry="2" fill="#e8a598"/>
+          </svg>
+        </div>
+        <div>
+          <div class="bubble">Hi! I'm Anne, your personal shopping assistant for Big Sun. How can I help you today?</div>
+          <div class="msg-time">Just now</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-replies" id="quickReplies">
+      <button class="qr-btn" onclick="sendQuick('What products do you have?')">Products</button>
+      <button class="qr-btn" onclick="sendQuick('Do you ship to USA?')">Shipping</button>
+      <button class="qr-btn" onclick="sendQuick('What is return policy?')">Returns</button>
+      <button class="qr-btn" onclick="sendQuick('Any discounts?')">Discounts</button>
+    </div>
+
+    <div class="chat-input-wrap">
+      <div class="input-row">
+        <input class="chat-input" id="chatInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+        <button class="send-btn" onclick="sendMsg()">
+          <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 7h10M8 4l3 3-3 3" stroke="#0d6e8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="powered">Powered by Anne AI</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const responses = {
+  'product': "We have amazing collections! Women's & Men's clothing, accessories, bags, and hats. Every purchase plants 10 trees! Check our New Arrivals for the latest styles.",
+  'ship': "Yes! We ship to USA, UK, Canada & Australia. Free shipping on orders over $75. Standard delivery takes 5-7 business days.",
+  'return': "Easy 30-day returns! Items must be unworn with original tags. We'll cover return shipping costs. Just contact our support team.",
+  'discount': "New customers get 15% off their first order! Sign up for our newsletter for exclusive deals. We also have seasonal sales.",
+  'hello': "Hello! Great to chat with you! I'm here to help you find the perfect eco-friendly products. What are you looking for?",
+  'price': "Our prices range from $25 for accessories to $120 for premium jackets. Great value for sustainable, high-quality clothing!",
+  'default': "Great question! For detailed information, I recommend checking our website or I can connect you with our support team. Is there anything else I can help with?"
+};
+
+function getResponse(msg) {
+  const m = msg.toLowerCase();
+  if (m.includes('product') || m.includes('collection') || m.includes('what do')) return responses.product;
+  if (m.includes('ship') || m.includes('deliver') || m.includes('usa') || m.includes('uk')) return responses.ship;
+  if (m.includes('return') || m.includes('refund') || m.includes('exchange')) return responses.return;
+  if (m.includes('discount') || m.includes('offer') || m.includes('sale') || m.includes('promo')) return responses.discount;
+  if (m.includes('hi') || m.includes('hello') || m.includes('hey')) return responses.hello;
+  if (m.includes('price') || m.includes('cost') || m.includes('how much')) return responses.price;
+  return responses.default;
+}
+
+function addMsg(text, type, delay=0) {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = `msg ${type}`;
+  div.style.animationDelay = delay + 's';
+
+  if (type === 'bot') {
+    div.innerHTML = `
+      <div class="msg-avatar">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="28" fill="#f8c8d4" rx="14"/>
+          <ellipse cx="14" cy="10" rx="5" ry="5.5" fill="#c2856a"/>
+          <ellipse cx="14" cy="10" rx="4" ry="4.5" fill="#d4a088"/>
+          <ellipse cx="12.2" cy="9.2" rx="0.8" ry="0.9" fill="#5c3d2e"/>
+          <ellipse cx="15.8" cy="9.2" rx="0.8" ry="0.9" fill="#5c3d2e"/>
+          <path d="M12.5 11.5 Q14 12.5 15.5 11.5" stroke="#a0522d" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+          <path d="M9 8.5 Q9.5 5.5 14 5 Q18.5 5.5 19 8.5" fill="#5c3d2e"/>
+          <ellipse cx="14" cy="21" rx="8" ry="6" fill="#7986cb"/>
+          <ellipse cx="14" cy="16" rx="3.5" ry="2" fill="#e8a598"/>
+        </svg>
+      </div>
+      <div>
+        <div class="bubble">${text}</div>
+        <div class="msg-time">Just now</div>
+      </div>`;
+  } else {
+    div.innerHTML = `<div class="bubble">${text}</div>`;
+  }
+
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'msg bot';
+  div.id = 'typingIndicator';
+  div.innerHTML = `
+    <div class="msg-avatar">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" fill="#f8c8d4" rx="14"/>
+        <ellipse cx="14" cy="10" rx="5" ry="5.5" fill="#c2856a"/>
+        <ellipse cx="14" cy="10" rx="4" ry="4.5" fill="#d4a088"/>
+        <ellipse cx="12.2" cy="9.2" rx="0.8" ry="0.9" fill="#5c3d2e"/>
+        <ellipse cx="15.8" cy="9.2" rx="0.8" ry="0.9" fill="#5c3d2e"/>
+        <path d="M12.5 11.5 Q14 12.5 15.5 11.5" stroke="#a0522d" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+        <path d="M9 8.5 Q9.5 5.5 14 5 Q18.5 5.5 19 8.5" fill="#5c3d2e"/>
+        <ellipse cx="14" cy="21" rx="8" ry="6" fill="#7986cb"/>
+        <ellipse cx="14" cy="16" rx="3.5" ry="2" fill="#e8a598"/>
+      </svg>
+    </div>
+    <div class="typing-bubble show">
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+    </div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function hideTyping() {
+  const t = document.getElementById('typingIndicator');
+  if (t) t.remove();
+}
+
+function sendMsg() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  document.getElementById('quickReplies').style.display = 'none';
+  addMsg(text, 'user');
+  showTyping();
+  setTimeout(() => {
+    hideTyping();
+    addMsg(getResponse(text), 'bot');
+  }, 1200);
+}
+
+function sendQuick(text) {
+  document.getElementById('chatInput').value = text;
+  sendMsg();
+}
+</script>

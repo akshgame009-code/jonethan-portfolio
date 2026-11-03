@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cuts Clothing — AI Assistant Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════
+   BACKGROUND — Pure White + Subtle Glass Orbs
+══════════════════════════════ */
+.page-bg {
+  position: fixed; inset: 0; z-index: 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* Soft light orbs for glass depth */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: orbFloat 10s ease-in-out infinite;
+}
+.orb-1 { width:500px; height:500px; background:rgba(0,0,0,0.03); top:-150px; left:-150px; animation-delay:0s; }
+.orb-2 { width:400px; height:400px; background:rgba(0,0,0,0.025); bottom:-100px; right:-100px; animation-delay:3s; }
+.orb-3 { width:300px; height:300px; background:rgba(0,0,0,0.02); top:40%; left:50%; transform:translateX(-50%); animation-delay:6s; }
+
+@keyframes orbFloat {
+  0%,100% { transform:translate(0,0) scale(1); }
+  33% { transform:translate(20px,-20px) scale(1.04); }
+  66% { transform:translate(-15px,15px) scale(0.97); }
+}
+
+/* Floating glass cards in background */
+.bg-glass-card {
+  position: absolute;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 20px;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.9);
+  animation: glassFloat 8s ease-in-out infinite;
+}
+.bgc-1 { width:140px; height:90px; top:60px; left:60px; transform:rotate(-12deg); animation-delay:0s; }
+.bgc-2 { width:100px; height:65px; bottom:80px; left:40px; transform:rotate(8deg); animation-delay:2s; }
+.bgc-3 { width:120px; height:75px; top:80px; right:50px; transform:rotate(6deg); animation-delay:4s; }
+.bgc-4 { width:80px; height:50px; bottom:120px; right:80px; transform:rotate(-5deg); animation-delay:6s; }
+
+@keyframes glassFloat {
+  0%,100% { transform:rotate(var(--r,0deg)) translateY(0); }
+  50% { transform:rotate(var(--r,0deg)) translateY(-12px); }
+}
+
+/* ══════════════════════════════
+   MAIN LAYOUT
+══════════════════════════════ */
+.page-wrap {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* Brand header */
+.brand-header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeDown 0.7s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes fadeDown {
+  from { opacity:0; transform:translateY(-24px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.logo-circle {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: #000;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #000;
+  letter-spacing: -0.04em;
+}
+
+.brand-tagline {
+  font-size: 14px;
+  color: rgba(0,0,0,0.45);
+  letter-spacing: 0.02em;
+}
+
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,0,0,0.05);
+  border: 1px solid rgba(0,0,0,0.1);
+  color: rgba(0,0,0,0.6);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+.demo-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: demoPulse 2s infinite;
+}
+@keyframes demoPulse {
+  0%,100% { opacity:1; box-shadow:0 0 0 0 rgba(34,197,94,0.4); }
+  50% { opacity:0.7; box-shadow:0 0 0 4px rgba(34,197,94,0); }
+}
+
+/* ══════════════════════════════
+   CHAT WINDOW — Liquid Glass
+══════════════════════════════ */
+.chat-scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  animation: fadeUp 0.8s cubic-bezier(0.34,1.56,0.64,1) 0.1s both;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px) scale(0.96); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* Side info card */
+.side-card {
+  width: 170px;
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.95);
+  animation: slideInLeft 1s cubic-bezier(0.34,1.56,0.64,1) 0.4s both;
+}
+
+@keyframes slideInLeft {
+  from { opacity:0; transform:translateX(-24px); }
+  to { opacity:1; transform:translateX(0); }
+}
+
+.side-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(0,0,0,0.35);
+  margin-bottom: 8px;
+}
+.side-brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #000;
+  margin-bottom: 2px;
+  letter-spacing: -0.03em;
+}
+.side-sub {
+  font-size: 11px;
+  color: rgba(0,0,0,0.4);
+  margin-bottom: 14px;
+}
+.side-divider { height:1px; background:rgba(0,0,0,0.06); margin-bottom:12px; }
+
+.side-stats { display:flex; justify-content:space-between; }
+.side-stat { text-align:center; }
+.side-stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 700;
+  color: #000;
+}
+.side-stat-lbl {
+  font-size: 9px;
+  color: rgba(0,0,0,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 1px;
+}
+
+/* THE MAIN CHAT WINDOW */
+.chat-window {
+  width: 360px;
+  height: 570px;
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(60px) saturate(200%);
+  -webkit-backdrop-filter: blur(60px) saturate(200%);
+  border-radius: 28px;
+
+  /* BLACK BORDER as requested */
+  border: 2px solid rgba(0,0,0,0.85);
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.12),
+    0 8px 24px rgba(0,0,0,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.95),
+    inset 0 -1px 0 rgba(255,255,255,0.4);
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Glass shine overlay */
+.chat-window::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 55%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, transparent 100%);
+  pointer-events: none;
+  border-radius: 26px 26px 0 0;
+  z-index: 0;
+}
+
+/* Glass edge shimmer */
+.chat-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background: linear-gradient(135deg,
+    rgba(255,255,255,0.3) 0%,
+    transparent 40%,
+    transparent 60%,
+    rgba(255,255,255,0.1) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* HEADER */
+.chat-header {
+  padding: 16px 18px 14px;
+  background: rgba(255,255,255,0.5);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  position: relative; z-index: 1;
+  backdrop-filter: blur(20px);
+}
+
+.avatar-wrap { position:relative; flex-shrink:0; }
+
+.avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 2px solid rgba(0,0,0,0.15);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  overflow: hidden;
+  background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+  display: flex; align-items: center; justify-content: center;
+}
+.avatar svg { width:42px; height:42px; }
+
+.online-dot {
+  position: absolute; bottom:1px; right:1px;
+  width:11px; height:11px;
+  background: #22c55e;
+  border-radius: 50%;
+  border: 2px solid white;
+  animation: onlinePulse 2s infinite;
+}
+@keyframes onlinePulse {
+  0%,100% { box-shadow:0 0 0 0 rgba(34,197,94,0.4); }
+  50% { box-shadow:0 0 0 4px rgba(34,197,94,0); }
+}
+
+.header-info h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700;
+  color: #0a0a0a;
+  letter-spacing: -0.01em;
+}
+.header-info p { font-size:10px; color:rgba(0,0,0,0.45); margin-top:1px; }
+
+.header-badge {
+  margin-left: auto;
+  background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.3);
+  color: #16a34a;
+  font-size: 9px; font-weight: 700;
+  padding: 3px 8px; border-radius: 20px;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+/* MESSAGES AREA */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  scrollbar-width: none;
+  position: relative; z-index: 1;
+}
+.chat-messages::-webkit-scrollbar { display:none; }
+
+.msg { display:flex; gap:7px; animation:msgPop 0.4s cubic-bezier(0.34,1.56,0.64,1) both; opacity:0; }
+@keyframes msgPop {
+  from { opacity:0; transform:translateY(10px) scale(0.95); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+
+.msg.user { flex-direction:row-reverse; }
+
+.msg-avatar {
+  width:28px; height:28px; border-radius:50%;
+  background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+  border: 1.5px solid rgba(0,0,0,0.1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  flex-shrink:0; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.msg-avatar svg { width:28px; height:28px; }
+
+.bubble {
+  max-width: 215px;
+  padding: 9px 12px;
+  border-radius: 16px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.msg.bot .bubble {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,0,0,0.08);
+  color: #1a1a1a;
+  border-bottom-left-radius: 5px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.msg.user .bubble {
+  background: #000;
+  color: white;
+  border-bottom-right-radius: 5px;
+  font-weight: 500;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+}
+
+.msg-time {
+  font-size: 9px;
+  color: rgba(0,0,0,0.3);
+  margin-top: 3px;
+  padding: 0 3px;
+}
+
+/* TYPING DOTS */
+.typing-bubble {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 16px; border-bottom-left-radius: 5px;
+  padding: 11px 14px;
+  display: none; gap:4px; align-items:center;
+}
+.typing-bubble.show { display:flex; }
+.typing-dot {
+  width:6px; height:6px; border-radius:50%;
+  background: rgba(0,0,0,0.3);
+  animation: typeBounce 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay:0.2s; }
+.typing-dot:nth-child(3) { animation-delay:0.4s; }
+@keyframes typeBounce {
+  0%,60%,100% { transform:translateY(0); opacity:0.4; }
+  30% { transform:translateY(-5px); opacity:1; }
+}
+
+/* QUICK REPLIES */
+.quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px 12px 8px;
+  position: relative; z-index: 1;
+}
+
+.qr-btn {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0,0,0,0.12);
+  color: rgba(0,0,0,0.7);
+  font-size: 11px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.18s;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+.qr-btn:hover {
+  background: rgba(0,0,0,0.06);
+  border-color: rgba(0,0,0,0.2);
+  color: #000;
+  transform: translateY(-1px);
+}
+
+/* INPUT AREA */
+.chat-input-wrap {
+  padding: 10px 12px 14px;
+  background: rgba(255,255,255,0.4);
+  border-top: 1px solid rgba(0,0,0,0.07);
+  position: relative; z-index: 1;
+  backdrop-filter: blur(20px);
+}
+
+.input-row {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  background: rgba(255,255,255,0.7);
+  border: 1.5px solid rgba(0,0,0,0.12);
+  border-radius: 22px;
+  padding: 6px 7px 6px 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.9);
+  transition: border-color 0.2s;
+}
+.input-row:focus-within {
+  border-color: rgba(0,0,0,0.35);
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+}
+
+.chat-input {
+  flex:1; background:none; border:none; outline:none;
+  color: #1a1a1a;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12.5px;
+}
+.chat-input::placeholder { color:rgba(0,0,0,0.3); }
+
+/* TRENDING SEND BUTTON */
+.send-btn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: #000;
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.22s cubic-bezier(0.34,1.56,0.64,1);
+  flex-shrink:0;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  position: relative; overflow: hidden;
+}
+.send-btn::before {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  border-radius: 50%;
+}
+.send-btn:hover {
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+.send-btn:active { transform: scale(0.94); }
+.send-btn svg { width:14px; height:14px; position:relative; z-index:1; }
+
+.powered {
+  text-align: center;
+  font-size: 9.5px;
+  color: rgba(0,0,0,0.28);
+  margin-top: 7px;
+  letter-spacing: 0.03em;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ══════════════════════════════
+   BOTTOM CAPTION
+══════════════════════════════ */
+.bottom-caption {
+  margin-top: 28px;
+  text-align: center;
+  animation: fadeUp 0.7s ease 0.5s both;
+}
+.caption-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 4px;
+}
+.caption-sub {
+  font-size: 12px;
+  color: rgba(0,0,0,0.4);
+}
+.caption-link {
+  display: inline-block;
+  margin-top: 10px;
+  background: #000;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px 22px;
+  border-radius: 22px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: all 0.2s;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+}
+.caption-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 680px) {
+  .side-card { display: none; }
+  .chat-window { width: 340px; height: 540px; }
+  .chat-scene { gap: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-bg">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="bg-glass-card bgc-1" style="--r:-12deg"></div>
+  <div class="bg-glass-card bgc-2" style="--r:8deg"></div>
+  <div class="bg-glass-card bgc-3" style="--r:6deg"></div>
+  <div class="bg-glass-card bgc-4" style="--r:-5deg"></div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- BRAND HEADER -->
+  <div class="brand-header">
+    <div class="brand-logo">
+      <div class="logo-circle">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+          <circle cx="13" cy="13" r="10" stroke="white" stroke-width="2"/>
+          <path d="M9 13l3 3 5-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">CUTS</span>
+    </div>
+    <div class="brand-tagline">Premium Performance Clothing</div>
+    <div class="demo-badge">
+      <div class="demo-dot"></div>
+      AI Chatbot Demo
+    </div>
+  </div>
+
+  <!-- CHAT SCENE -->
+  <div class="chat-scene">
+
+    <!-- SIDE CARD -->
+    <div class="side-card">
+      <div class="side-label">Live Demo</div>
+      <div class="side-brand">Cuts</div>
+      <div class="side-sub">cutsclothing.com</div>
+      <div class="side-divider"></div>
+      <div class="side-stats">
+        <div class="side-stat">
+          <div class="side-stat-num">24/7</div>
+          <div class="side-stat-lbl">Support</div>
+        </div>
+        <div class="side-stat">
+          <div class="side-stat-num">AI</div>
+          <div class="side-stat-lbl">Powered</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CHAT WINDOW -->
+    <div class="chat-window">
+
+      <!-- HEADER -->
+      <div class="chat-header">
+        <div class="avatar-wrap">
+          <div class="avatar">
+            <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="42" height="42" fill="url(#avGrad)"/>
+              <defs>
+                <linearGradient id="avGrad" x1="0" y1="0" x2="42" y2="42">
+                  <stop offset="0%" stop-color="#fce4ec"/>
+                  <stop offset="100%" stop-color="#f8bbd0"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="21" cy="15" rx="8" ry="8.5" fill="#c2856a"/>
+              <ellipse cx="21" cy="15" rx="6.5" ry="7" fill="#d4a088"/>
+              <ellipse cx="18.5" cy="14" rx="1.2" ry="1.4" fill="#5c3d2e"/>
+              <ellipse cx="23.5" cy="14" rx="1.2" ry="1.4" fill="#5c3d2e"/>
+              <path d="M19 17.5 Q21 19 23 17.5" stroke="#a0522d" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+              <path d="M13 13 Q14 8 21 7 Q28 8 29 13" fill="#5c3d2e"/>
+              <ellipse cx="21" cy="33" rx="12" ry="9" fill="#7986cb"/>
+              <ellipse cx="21" cy="24" rx="5" ry="3" fill="#e8a598"/>
+            </svg>
+          </div>
+          <div class="online-dot"></div>
+        </div>
+        <div class="header-info">
+          <h3>Zoya</h3>
+          <p>Cuts Shopping Assistant</p>
+        </div>
+        <div class="header-badge">Online</div>
+      </div>
+
+      <!-- MESSAGES -->
+      <div class="chat-messages" id="messages">
+        <div class="msg bot" style="animation-delay:0.2s">
+          <div class="msg-avatar">
+            <svg viewBox="0 0 28 28" fill="none"><rect width="28" height="28" fill="#fce4ec" rx="14"/><ellipse cx="14" cy="10" rx="5" ry="5.5" fill="#c2856a"/><ellipse cx="14" cy="10" rx="4" ry="4.5" fill="#d4a088"/><ellipse cx="12.2" cy="9.2" rx="0.8" ry="0.9" fill="#5c3d2e"/><ellipse cx="15.8" cy="9.2" rx="0.8" ry="0.9" fill="#5c3d2e"/><path d="M12.5 11.5 Q14 12.5 15.5 11.5" stroke="#a0522d" stroke-width="0.6" fill="none" stroke-linecap="round"/><path d="M9 8.5 Q9.5 5.5 14 5 Q18.5 5.5 19 8.5" fill="#5c3d2e"/><ellipse cx="14" cy="21" rx="8" ry="6" fill="#7986cb"/><ellipse cx="14" cy="16" rx="3.5" ry="2" fill="#e8a598"/></svg>
+          </div>
+          <div>
+            <div class="bubble">Hi! 👋 I'm Zoya, Cuts' AI shopping assistant. Ask me anything about returns, shipping, exchanges, or our collection!</div>
+            <div class="msg-time">Just now</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK REPLIES -->
+      <div class="quick-replies" id="quickReplies">
+        <button class="qr-btn" onclick="sendQuick('What is the return policy?')">↩ Returns</button>
+        <button class="qr-btn" onclick="sendQuick('How do I exchange my order?')">🔄 Exchange</button>
+        <button class="qr-btn" onclick="sendQuick('Do you ship internationally?')">🌍 Shipping</button>
+        <button class="qr-btn" onclick="sendQuick('How long does refund take?')">💳 Refunds</button>
+      </div>
+
+      <!-- INPUT -->
+      <div class="chat-input-wrap">
+        <div class="input-row">
+          <input class="chat-input" id="chatInput"
+            placeholder="Ask about returns, shipping..."
+            onkeydown="if(event.key==='Enter')sendMsg()"/>
+          <button class="send-btn" onclick="sendMsg()">
+            <svg viewBox="0 0 16 16" fill="none">
+              <path d="M14 8H2M9 3l5 5-5 5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="powered">✦ Powered by Zoya AI · cutsclothing.com</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTTOM CAPTION -->
+  <div class="bottom-caption">
+    <div class="caption-title">This chatbot can be live on Cuts' website in 10 minutes</div>
+    <div class="caption-sub">Answers 100% of customer questions • 24/7 • No staff needed</div>
+    <a href="https://cutsclothing.com" target="_blank" class="caption-link">Visit cutsclothing.com →</a>
+  </div>
+
+</div>
+
+<script>
+// ── CUTS CLOTHING FAQ DATA ──
+const CUTS_FAQ = {
+  return_policy: `📦 Cuts' Return Policy:\n\n• Returns accepted within 20 days of delivery (US orders)\n• Items must be unworn/unaltered in original black bag\n• Shipping & return costs are non-refundable\n• Accessories & Last Chance items are final sale\n• International returns: within 30 days, $20 return cost\n\nStart your return → cutsclothing.com/returns`,
+
+  how_to_return: `Here's how to return your Cuts order:\n\n1. Visit the returns page at cutsclothing.com\n2. Enter your order info\n3. Choose mail-in or in-person return\n4. Pack items in original black bag\n5. Ship within 20 days of delivery\n\nIf you have Free Returns + Package Protection, returns are FREE! 🎉`,
+
+  exchange: `🔄 Cuts Exchange Policy:\n\n• Exchanges accepted within 20 days of delivery\n• Only same style, different size (not different style)\n• Items must be unworn in original black bag\n• Allow up to 7 business days after warehouse receives it\n• International orders: exchanges NOT available (return only)\n\nStart exchange → cutsclothing.com/returns`,
+
+  exchange_style: `Unfortunately, Cuts does not allow exchanges for a different style.\n\nYou can only exchange for a different SIZE of the same item.\n\nIf you want a different style:\n1. Return your current item for a refund\n2. Place a new order for the style you want\n\nWould you like help with starting a return?`,
+
+  refund_time: `⏱️ Refund & Exchange Timeline:\n\n• After warehouse receives your return, allow up to 7 business days\n• Refunds go back to your original payment method\n• Orders only shipped Mon-Friday (excluding holidays)\n• If no refund after 10 business days, contact support\n\nEmail: info@cutsclothing.com`,
+
+  international_shipping: `🌍 Yes! Cuts ships internationally.\n\nOptions available:\n• Free Shipping on orders over $200 USD (8-14 days)\n• Duties/Taxes may apply depending on your country\n• "Duties Paid" option available to pre-pay fees\n\nNote: Cuts cannot control duties/taxes charged by your country's customs.`,
+
+  international_return: `🌍 International Return Policy:\n\n• Returns accepted within 30 days of purchase\n• Return cost: $20 USD\n• Items must be unworn in original black bag\n• Shipping costs & duties are non-refundable\n• Accessories are FINAL SALE\n• Email: info@cutsclothing.com to start your return`,
+
+  international_exchange: `International exchanges are unfortunately NOT available at Cuts.\n\nFor international orders:\n1. Return your item (within 30 days, $20 return fee)\n2. Place a new order in the correct size/color\n\nEmail info@cutsclothing.com to start your international return.`,
+
+  contact: `📬 Contact Cuts Clothing:\n\n• Email: info@cutsclothing.com\n• Help Center: cutsclothing.com/help\n• Returns: cutsclothing.com/returns\n• Business hours: Monday–Friday\n\nFor fastest help, use the returns portal directly!`,
+
+  sale: `🔥 Cuts is currently running a Spring Sale — UP TO 30% OFF SITEWIDE!\n\nAlso: FREE US Shipping on orders over $100!\n\nShop now at cutsclothing.com 🛍️`,
+
+  shipping_us: `🇺🇸 US Shipping:\n\n• Free shipping on orders over $100\n• Standard delivery times vary by location\n• Orders processed Mon-Friday (excluding holidays)\n• APO/FPO/Puerto Rico/PO Box follow international policy`,
+
+  hello: `Hello! 👋 Welcome to Cuts Clothing support! I'm Zoya, your AI assistant.\n\nI can help you with:\n• 📦 Returns & exchanges\n• 🌍 International shipping\n• 💳 Refund timelines\n• 📬 Contact information\n\nWhat do you need help with today?`,
+
+  default: `I'm here to help with Cuts Clothing questions! 😊\n\nTry asking me about:\n• Return policy\n• How to exchange an item\n• International shipping\n• Refund timelines\n• Contact information\n\nOr visit cutsclothing.com/help for full support.`
+};
+
+function getResponse(msg) {
+  const m = msg.toLowerCase();
+
+  if (m.includes('hello') || m.includes('hi') || m.includes('hey') || m.includes('good')) return CUTS_FAQ.hello;
+  if (m.includes('contact') || m.includes('email') || m.includes('reach') || m.includes('phone') || m.includes('support')) return CUTS_FAQ.contact;
+  if (m.includes('sale') || m.includes('discount') || m.includes('promo') || m.includes('offer') || m.includes('30%')) return CUTS_FAQ.sale;
+  if (m.includes('different style') || m.includes('different shirt') || m.includes('swap style')) return CUTS_FAQ.exchange_style;
+  if (m.includes('exchange') || m.includes('swap') || m.includes('size')) return CUTS_FAQ.exchange;
+  if (m.includes('how long') && (m.includes('refund') || m.includes('exchange'))) return CUTS_FAQ.refund_time;
+  if (m.includes('refund') || m.includes('money back') || m.includes('time') && m.includes('process')) return CUTS_FAQ.refund_time;
+  if (m.includes('how') && m.includes('return')) return CUTS_FAQ.how_to_return;
+  if (m.includes('return') || m.includes('policy') || m.includes('send back')) return CUTS_FAQ.return_policy;
+  if (m.includes('international') && (m.includes('return') || m.includes('send back'))) return CUTS_FAQ.international_return;
+  if (m.includes('international') && m.includes('exchange')) return CUTS_FAQ.international_exchange;
+  if (m.includes('international') || m.includes('outside') || m.includes('uk') || m.includes('canada') || m.includes('australia') || m.includes('global')) return CUTS_FAQ.international_shipping;
+  if (m.includes('ship') || m.includes('deliver') || m.includes('free shipping') || m.includes('how long') && m.includes('deliver')) return CUTS_FAQ.shipping_us;
+  return CUTS_FAQ.default;
+}
+
+// ── SVG AVATAR MINI ──
+const MINI_AVATAR = `<svg viewBox="0 0 28 28" fill="none"><rect width="28" height="28" fill="#fce4ec" rx="14"/><ellipse cx="14" cy="10" rx="5" ry="5.5" fill="#c2856a"/><ellipse cx="14" cy="10" rx="4" ry="4.5" fill="#d4a088"/><ellipse cx="12.2" cy="9.2" rx="0.8" ry="0.9" fill="#5c3d2e"/><ellipse cx="15.8" cy="9.2" rx="0.8" ry="0.9" fill="#5c3d2e"/><path d="M12.5 11.5 Q14 12.5 15.5 11.5" stroke="#a0522d" stroke-width="0.6" fill="none" stroke-linecap="round"/><path d="M9 8.5 Q9.5 5.5 14 5 Q18.5 5.5 19 8.5" fill="#5c3d2e"/><ellipse cx="14" cy="21" rx="8" ry="6" fill="#7986cb"/><ellipse cx="14" cy="16" rx="3.5" ry="2" fill="#e8a598"/></svg>`;
+
+function addMsg(text, type) {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + type;
+
+  // Format newlines to <br>
+  const formatted = text.replace(/\n/g, '<br>');
+
+  if (type === 'bot') {
+    div.innerHTML = `<div class="msg-avatar">${MINI_AVATAR}</div><div><div class="bubble">${formatted}</div><div class="msg-time">Just now</div></div>`;
+  } else {
+    div.innerHTML = `<div class="bubble">${formatted}</div>`;
+  }
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'msg bot';
+  div.id = 'typingIndicator';
+  div.innerHTML = `<div class="msg-avatar">${MINI_AVATAR}</div><div class="typing-bubble show"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function hideTyping() {
+  const t = document.getElementById('typingIndicator');
+  if (t) t.remove();
+}
+
+function sendMsg() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  document.getElementById('quickReplies').style.display = 'none';
+  addMsg(text, 'user');
+  showTyping();
+  // Realistic delay 800-1400ms
+  const delay = 800 + Math.random() * 600;
+  setTimeout(() => {
+    hideTyping();
+    addMsg(getResponse(text), 'bot');
+  }, delay);
+}
+
+function sendQuick(text) {
+  document.getElementById('chatInput').value = text;
+  sendMsg();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jonethan.Automation &amp; Design | AI Voice Agents, Chatbots, CRM &amp; Websites</title>
+  <meta name="description"
+    content="Jonethan.Automation &amp; Design by Akshay Kale: AI voice agents, WhatsApp chatbots, n8n automation, CRM dashboards and modern websites for growing businesses.">
+  <meta name="theme-color" content="#E9BFBF">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png">
+  <link rel="shortcut icon" href="assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:title" content="Jonethan.Automation &amp; Design">
+  <meta property="og:description"
+    content="AI voice agents, WhatsApp chatbots, CRM dashboards and websites by Akshay Kale.">
+  <meta property="og:image" content="assets/brand/favicon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/tailwind.css">
+  <style>
+    :root {
+      --blazer: #E9BFBF;
+      --rose: #D98FA0;
+      --accent: #C9577A;
+      --plum: #3B1D29;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, sans-serif;
+      color: #1A1A1A;
+      background: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .grad-text {
+      background: linear-gradient(90deg, #C9577A, #D98FA0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, .9);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      padding: .8rem 1.5rem;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+
+    .btn:focus-visible,
+    button:focus-visible,
+    a:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #C9577A;
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background: #A93E61;
+      color: #fff;
+      box-shadow: 0 10px 24px -10px rgba(169, 62, 97, .7);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #8F3351;
+    }
+
+    .btn-ghost {
+      background: #fff;
+      color: #3B1D29;
+      border: 2px solid #E9BFBF;
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      background: #FFF7F9;
+    }
+
+    /* Hero */
+    .hero-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      max-height: 100svh;
+      background: #F1E9EC;
+      overflow: hidden;
+    }
+
+    .hero-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    @media (max-width: 767px) {
+      .hero-wrap {
+        max-height: none;
+        aspect-ratio: auto;
+        padding-top: 68px;
+        background: linear-gradient(#FFF7F9, #F1E9EC);
+      }
+
+      .hero-wrap video {
+        height: auto;
+        aspect-ratio: 16/9;
+      }
+    }
+
+    /* Section reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Signboards */
+    .sign {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      opacity: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sign.in {
+      animation: drop .95s cubic-bezier(.2, .9, .3, 1.2) forwards;
+      animation-delay: var(--d, 0s);
+    }
+
+    .sign.settled {
+      opacity: 1;
+      animation: none;
+    }
+
+    @keyframes drop {
+      0% {
+        opacity: 0;
+        transform: translateY(-220px) rotate(-7deg);
+      }
+
+      55% {
+        opacity: 1;
+        transform: translateY(14px) rotate(2.5deg);
+      }
+
+      75% {
+        transform: translateY(-7px) rotate(-1.2deg);
+      }
+
+      90% {
+        transform: translateY(3px) rotate(.5deg);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+      }
+    }
+
+    .sign-board {
+      position: relative;
+      width: 100%;
+      transform-origin: 50% 100%;
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.3), filter .35s;
+      filter: drop-shadow(0 14px 18px rgba(201, 87, 122, .22));
+    }
+
+    .sign.settled .sign-board {
+      animation: sway 5s ease-in-out infinite;
+      animation-delay: var(--d, 0s);
+    }
+
+    @keyframes sway {
+
+      0%,
+      100% {
+        transform: rotate(-1.1deg);
+      }
+
+      50% {
+        transform: rotate(1.1deg);
+      }
+    }
+
+    .sign:hover .sign-board,
+    .sign:focus-visible .sign-board,
+    .sign.active .sign-board {
+      animation: none;
+      transform: rotate(-2.2deg) scale(1.04);
+      filter: drop-shadow(0 18px 26px rgba(201, 87, 122, .45));
+    }
+
+    .sign.active .sign-board {
+      transform: rotate(0) scale(1.05);
+    }
+
+    .sign-board img {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .sign-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 9% 12% 12% 12%;
+      transform: rotate(1.3deg);
+    }
+
+    .sign-text .num {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      color: #7A3A4D;
+    }
+
+    .sign-text h3 {
+      color: #3B1D29;
+      font-weight: 800;
+      line-height: 1.15;
+      font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+      margin: .15rem 0 .35rem;
+    }
+
+    .sign-text p {
+      color: #5E2F3F;
+      font-size: clamp(.68rem, 1.4vw, .82rem);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .sign-post {
+      width: 26px;
+      height: 70px;
+      margin-top: -8px;
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(90deg, #D98FA0 0 62%, #C97787 62% 100%);
+      box-shadow: 0 6px 0 -2px rgba(201, 119, 135, .25);
+    }
+
+    .sign-ground {
+      width: 120px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(201, 87, 122, .28), transparent);
+      margin-top: -4px;
+    }
+
+    .sign .chip {
+      margin-top: .5rem;
+      font-size: .82rem;
+      font-weight: 700;
+      color: #A93E61;
+      background: #FFF7F9;
+      border: 2px solid #E9BFBF;
+      border-radius: 9999px;
+      padding: .35rem .9rem;
+      transition: background .2s, color .2s;
+    }
+
+    .sign:hover .chip,
+    .sign.active .chip {
+      background: #A93E61;
+      color: #fff;
+      border-color: #A93E61;
+    }
+
+    /* Work panel */
+    #panel {
+      display: none;
+    }
+
+    #panel.open {
+      display: block;
+      animation: panelIn .55s ease both;
+    }
+
+    @keyframes panelIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .proj-card {
+      background: #fff;
+      border: 1px solid #F0D5DB;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      cursor: pointer;
+    }
+
+    .proj-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px -18px rgba(201, 87, 122, .45);
+      border-color: #E9BFBF;
+    }
+
+    .proj-thumb {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #F8DDE2, #E9BFBF);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .proj-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .play {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 600;
+      padding: .25rem .65rem;
+      border-radius: 9999px;
+      background: #F8DDE2;
+      color: #7A2F4A;
+    }
+
+    .badge-dark {
+      background: #3B1D29;
+      color: #fff;
+    }
+
+    /* Modal */
+    #modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(59, 29, 41, .55);
+      backdrop-filter: blur(6px);
+      overflow-y: auto;
+    }
+
+    #modal.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 960px;
+      border-radius: 1.5rem;
+      margin: auto;
+      box-shadow: 0 30px 80px -20px rgba(59, 29, 41, .6);
+      animation: panelIn .35s ease both;
+      overflow: hidden;
+    }
+
+    .vid-box {
+      background: #1b1117;
+      display: flex;
+      justify-content: center;
+    }
+
+    .vid-box video {
+      width: 100%;
+      max-height: 62vh;
+      background: #000;
+    }
+
+    .tab {
+      font-size: .82rem;
+      font-weight: 600;
+      padding: .45rem .9rem;
+      border-radius: 9999px;
+      border: 2px solid #E9BFBF;
+      background: #fff;
+      color: #3B1D29;
+    }
+
+    .tab[aria-selected="true"] {
+      background: #A93E61;
+      border-color: #A93E61;
+      color: #fff;
+    }
+
+    /* Automatic seamless infinite logo marquee */
+    .marquee {
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+      display: flex;
+      user-select: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: marquee-scroll 36s linear infinite;
+    }
+
+    .marquee:hover .marquee-track,
+    .marquee:focus-within .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: .6rem .625rem;
+      list-style: none;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee-scroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .logo-tile {
+      width: 210px;
+      flex: none;
+      background: #fff;
+      border: 1px solid #F0D5DB;
+      border-radius: 1.1rem;
+      padding: 1rem .9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: .55rem;
+      box-shadow: 0 8px 20px -16px rgba(201, 87, 122, .6);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .logo-tile:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px -16px rgba(201, 87, 122, .6);
+    }
+
+    .logo-box {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-box img {
+      max-height: 64px;
+      max-width: 120px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .mono {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: .02em;
+      box-shadow: inset 0 -6px 14px rgba(0, 0, 0, .12);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee {
+        overflow-x: auto;
+      }
+
+      .marquee-track {
+        animation: none !important;
+      }
+    }
+
+    /* Footer matching pill buttons */
+    .footer-btn {
+      width: 144px;
+      height: 40px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      font-size: .82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
+    }
+
+    .footer-btn:focus-visible {
+      outline: 3px solid #C9577A;
+      outline-offset: 2px;
+    }
+
+    .footer-btn-call {
+      background: #A93E61;
+      color: #fff;
+      box-shadow: 0 8px 18px -6px rgba(169, 62, 97, .7);
+      border: 1.5px solid transparent;
+    }
+
+    .footer-btn-call:hover {
+      transform: translateY(-2px);
+      background: #8F3351;
+      box-shadow: 0 12px 22px -6px rgba(169, 62, 97, .85);
+    }
+
+    .footer-btn-wa {
+      background: #fff;
+      color: #3B1D29;
+      border: 1.5px solid #E9BFBF;
+      box-shadow: 0 4px 12px -4px rgba(0, 0, 0, .15);
+    }
+
+    .footer-btn-wa:hover {
+      transform: translateY(-2px);
+      background: #FFF7F9;
+      border-color: #25D366;
+      box-shadow: 0 8px 18px -4px rgba(37, 211, 102, .35);
+    }
+
+    /* misc */
+    .step-num {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 9999px;
+      background: #E9BFBF;
+      color: #3B1D29;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .tool {
+      background: #fff;
+      border: 1px solid #F0D5DB;
+      border-radius: .9rem;
+      padding: .55rem 1rem;
+      font-weight: 600;
+      font-size: .9rem;
+      color: #3B1D29;
+      transition: transform .2s, background .2s;
+    }
+
+    .tool:hover {
+      transform: translateY(-3px);
+      background: #F8DDE2;
+    }
+
+    .bounce-y {
+      animation: bob 1.6s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(7px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .sign,
+      .sign.in {
+        opacity: 1;
+        animation: none !important;
+      }
+
+      .sign.settled .sign-board,
+      .bounce-y {
+        animation: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-white">
+
+  <!-- NAV -->
+  <header class="fixed top-0 inset-x-0 z-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 pt-2">
+      <nav class="glass rounded-full shadow-lg shadow-rose/20 flex items-center justify-between px-4 sm:px-6 py-2.5"
+        aria-label="Main">
+        <a href="#top"
+          class="flex items-center gap-2 sm:gap-2.5 font-extrabold text-plum text-[13px] min-[400px]:text-sm sm:text-lg tracking-tight whitespace-nowrap"
+          aria-label="Jonethan.Automation &amp; Design home">
+          <img src="assets/brand/logo-icon.svg" alt="" width="36" height="36" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl">
+          <span>Jonethan<span class="text-accent">.</span>Automation <span class="text-accent">&amp;</span>
+            Design</span>
+        </a>
+        <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-plum">
+          <a href="#work" class="hover:text-accent">Work</a>
+          <a href="#process" class="hover:text-accent">Process</a>
+          <a href="#stack" class="hover:text-accent">Tools</a>
+          <a href="#about" class="hover:text-accent">About</a>
+          <a href="#contact" class="hover:text-accent">Contact</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="hidden sm:block"><a
+              href="https://wa.me/918329154191?text=Hi%20Akshay%2C%20I%20saw%20your%20website%20and%20want%20to%20discuss%20a%20project."
+              target="_blank" rel="noopener" class="btn btn-primary !py-2 !px-4 text-sm">Book Free Demo</a></div>
+          <button id="menuBtn"
+            class="md:hidden w-10 h-10 rounded-full bg-blush2 flex items-center justify-center text-plum"
+            aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+      <div id="mobileMenu" class="glass rounded-3xl mt-2 p-4 hidden md:hidden text-plum font-semibold">
+        <a href="#work" class="block py-2">Work</a>
+        <a href="#process" class="block py-2">Process</a>
+        <a href="#stack" class="block py-2">Tools</a>
+        <a href="#about" class="block py-2">About</a>
+        <a href="#contact" class="block py-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero-wrap" aria-label="Introduction">
+      <h1 class="sr-only">Jonethan.Automation &amp; Design: AI voice agents, WhatsApp chatbots, CRM dashboards and
+        websites by Akshay Kale</h1>
+      <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg"
+        aria-label="Akshay Kale rides a scooter, steps off and introduces Jonethan Automation and Design">
+        <source src="assets/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hidden md:flex absolute bottom-6 inset-x-0 flex-col items-center gap-3 pointer-events-none">
+        <div class="flex gap-3 pointer-events-auto">
+          <a href="#work" class="btn btn-primary">Explore Our Work</a>
+          <a href="https://wa.me/918329154191?text=Hi%20Akshay%2C%20I%20want%20to%20book%20a%20free%20demo."
+            target="_blank" rel="noopener" class="btn btn-ghost">Book Free Demo</a>
+        </div>
+        <a href="#services" class="pointer-events-auto text-plum text-sm font-semibold flex flex-col items-center"
+          aria-label="Scroll down">
+          Scroll to explore
+          <svg class="bounce-y" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- CLIENT LOGO CAROUSEL -->
+    <section id="clients" class="bg-white py-10 sm:py-12 border-b border-blush2"
+      aria-label="Brands and projects we have worked with">
+      <div class="mx-auto max-w-6xl px-5 text-center">
+        <p class="text-accentdk font-bold tracking-widest text-xs sm:text-sm uppercase">Brands &amp; Projects We've
+          Built For</p>
+        <h2 class="mt-2 text-xl sm:text-3xl font-extrabold text-plum">Trusted by growing businesses across <span
+            class="grad-text">healthcare, real estate, retail &amp; more</span></h2>
+      </div>
+      <div class="marquee mt-7" tabindex="0" aria-label="Scrolling list of brands. Hover to pause.">
+        <div id="logoTrack" class="marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- Mobile CTA + tagline -->
+    <section id="services" class="bg-blush py-10 sm:py-12">
+      <div class="mx-auto max-w-5xl px-5 text-center reveal">
+        <p class="text-accentdk font-bold tracking-widest text-xs sm:text-sm uppercase">AI Automation &amp; Design
+          Studio</p>
+        <h2 class="mt-3 text-2xl sm:text-4xl font-extrabold text-plum leading-tight">We build AI that works for your
+          business, <span class="grad-text">while you sleep.</span></h2>
+        <p class="mt-4 text-neutral-700 max-w-2xl mx-auto">AI voice agents, WhatsApp chatbots, n8n automation workflows,
+          CRM dashboards and fast modern websites, built end to end for growing businesses.</p>
+        <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+          <span class="badge">AI Voice Agents</span><span class="badge">WhatsApp Chatbots</span><span class="badge">n8n
+            Workflows</span><span class="badge">CRM &amp; Dashboards</span><span class="badge">Websites</span>
+        </div>
+        <div class="mt-7 flex md:hidden justify-center gap-3 flex-wrap">
+          <a href="#work" class="btn btn-primary">Explore Our Work</a>
+          <a href="https://wa.me/918329154191?text=Hi%20Akshay%2C%20I%20want%20to%20book%20a%20free%20demo."
+            target="_blank" rel="noopener" class="btn btn-ghost">Book Free Demo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT WE BUILD: SIGNBOARDS -->
+    <section id="work" class="py-16 sm:py-24 bg-white scroll-mt-16">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="text-center reveal">
+          <p class="text-accentdk font-bold tracking-widest text-xs sm:text-sm uppercase">What We Build</p>
+          <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold text-plum">Pick a board, <span class="grad-text">see the
+              work</span></h2>
+          <p class="mt-3 text-neutral-600">Click a board to explore real projects, demo videos, features and tech stack.
+          </p>
+        </div>
+
+        <div id="boards" class="mt-14 grid gap-14 md:gap-8 md:grid-cols-3 items-start">
+          <button class="sign" data-cat="crm" style="--d:0s" aria-controls="panel" aria-expanded="false">
+            <div class="sign-board">
+              <img src="assets/board.png" alt="" width="561" height="333">
+              <div class="sign-text"><span class="num">01</span>
+                <h3>Dashboard &amp; CRM</h3>
+                <p>Track leads, sales and your team in one place</p>
+              </div>
+            </div>
+            <div class="sign-post"></div>
+            <div class="sign-ground"></div>
+            <span class="chip">View Work →</span>
+          </button>
+          <button class="sign" data-cat="ai" style="--d:.25s" aria-controls="panel" aria-expanded="false">
+            <div class="sign-board">
+              <img src="assets/board.png" alt="" width="561" height="333">
+              <div class="sign-text"><span class="num">02</span>
+                <h3>AI Automation &amp; Chatbot</h3>
+                <p>Voice agents, WhatsApp bots and n8n workflows</p>
+              </div>
+            </div>
+            <div class="sign-post"></div>
+            <div class="sign-ground"></div>
+            <span class="chip">View Work →</span>
+          </button>
+          <button class="sign" data-cat="web" style="--d:.5s" aria-controls="panel" aria-expanded="false">
+            <div class="sign-board">
+              <img src="assets/board.png" alt="" width="561" height="333">
+              <div class="sign-text"><span class="num">03</span>
+                <h3>Website</h3>
+                <p>Fast, modern sites that turn visitors into customers</p>
+              </div>
+            </div>
+            <div class="sign-post"></div>
+            <div class="sign-ground"></div>
+            <span class="chip">View Work →</span>
+          </button>
+        </div>
+
+        <!-- Panel -->
+        <div id="panel" class="mt-16 scroll-mt-28 rounded-[2rem] bg-blush border border-blush2 p-5 sm:p-10"
+          role="region" aria-live="polite" aria-label="Selected work">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p id="panelKicker" class="text-accentdk font-bold tracking-widest text-xs uppercase"></p>
+              <h3 id="panelTitle" class="mt-1 text-2xl sm:text-4xl font-extrabold text-plum"></h3>
+              <p id="panelLead" class="mt-2 text-neutral-700 max-w-3xl"></p>
+            </div>
+            <button id="panelClose" class="btn btn-ghost !py-2 !px-4 text-sm">Close ✕</button>
+          </div>
+          <div id="cards" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUMBERS -->
+    <section class="py-14 bg-plum text-white">
+      <div class="mx-auto max-w-5xl px-5 grid grid-cols-3 gap-4 text-center reveal">
+        <div>
+          <p class="text-4xl sm:text-6xl font-extrabold" style="color:#E9BFBF">10</p>
+          <p class="mt-1 text-xs sm:text-sm text-white/80 font-medium">Live demo walkthroughs</p>
+        </div>
+        <div>
+          <p class="text-4xl sm:text-6xl font-extrabold" style="color:#E9BFBF">3</p>
+          <p class="mt-1 text-xs sm:text-sm text-white/80 font-medium">Solution areas</p>
+        </div>
+        <div>
+          <p class="text-4xl sm:text-6xl font-extrabold" style="color:#E9BFBF">6+</p>
+          <p class="mt-1 text-xs sm:text-sm text-white/80 font-medium">Client websites delivered</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="py-16 sm:py-24 bg-white scroll-mt-16">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="text-center reveal">
+          <p class="text-accentdk font-bold tracking-widest text-xs sm:text-sm uppercase">How We Work</p>
+          <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold text-plum">From idea to <span class="grad-text">live in 4
+              steps</span></h2>
+        </div>
+        <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="reveal rounded-3xl border border-blush2 bg-blush p-6">
+            <div class="step-num">1</div>
+            <h3 class="mt-4 font-extrabold text-plum text-lg">Discuss</h3>
+            <p class="mt-2 text-sm text-neutral-700">We understand your business, your leads and where time is being
+              lost.</p>
+          </li>
+          <li class="reveal rounded-3xl border border-blush2 bg-blush p-6">
+            <div class="step-num">2</div>
+            <h3 class="mt-4 font-extrabold text-plum text-lg">Design &amp; Build</h3>
+            <p class="mt-2 text-sm text-neutral-700">We plan the flow and build the agent, workflow, dashboard or
+              website.</p>
+          </li>
+          <li class="reveal rounded-3xl border border-blush2 bg-blush p-6">
+            <div class="step-num">3</div>
+            <h3 class="mt-4 font-extrabold text-plum text-lg">Test &amp; Demo</h3>
+            <p class="mt-2 text-sm text-neutral-700">You see it working on a real demo, and we fine-tune it with your
+              feedback.</p>
+          </li>
+          <li class="reveal rounded-3xl border border-blush2 bg-blush p-6">
+            <div class="step-num">4</div>
+            <h3 class="mt-4 font-extrabold text-plum text-lg">Launch &amp; Support</h3>
+            <p class="mt-2 text-sm text-neutral-700">We go live, connect your tools and stay available for improvements.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="stack" class="py-16 sm:py-20 bg-blush scroll-mt-16">
+      <div class="mx-auto max-w-5xl px-5 text-center">
+        <div class="reveal">
+          <p class="text-accentdk font-bold tracking-widest text-xs sm:text-sm uppercase">Tools We Work With</p>
+          <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold text-plum">Our <span class="grad-text">tech stack</span>
+          </h2>
+        </div>
+        <div class="mt-10 flex flex-wrap justify-center gap-3 reveal">
+          <span class="tool">n8n</span><span class="tool">Google Sheets</span><span class="tool">Google Apps
+            Script</span><span class="tool">Python</span><span class="tool">SQL</span><span class="tool">Power
+            BI</span><span class="tool">Excel</span>
+          <span class="tool">JavaScript</span><span class="tool">HTML &amp; CSS</span><span class="tool">Tailwind
+            CSS</span><span class="tool">ElevenLabs</span><span class="tool">Dograh</span><span class="tool">Sarvam
+            AI</span>
+          <span class="tool">WhatsApp API</span><span class="tool">Gemini</span><span class="tool">OpenAI
+            GPT</span><span class="tool">Groq</span><span class="tool">Claude API</span><span class="tool">Webhooks
+            &amp; REST APIs</span><span class="tool">Netlify</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-16 sm:py-24 bg-white scroll-mt-16">
+      <div class="mx-auto max-w-5xl px-5 grid md:grid-cols-5 gap-10 items-center">
+        <div class="md:col-span-2 reveal">
+          <div
+            class="rounded-[2rem] overflow-hidden bg-gradient-to-br from-blush2 to-blazer p-3 shadow-xl shadow-rose/30 max-w-xs mx-auto">
+            <img src="assets/about.jpg" alt="3D avatar of Akshay Kale in a pink blazer and pink sunglasses" width="300"
+              height="540" class="rounded-[1.5rem] w-full h-auto" loading="lazy">
+          </div>
+        </div>
+        <div class="md:col-span-3 reveal">
+          <p class="text-accentdk font-bold tracking-widest text-xs sm:text-sm uppercase">About</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-plum">Hi, I'm <span class="grad-text">Akshay
+              Kale</span></h2>
+          <p class="mt-4 text-neutral-700 leading-relaxed">I'm the founder of Jonethan.Automation &amp; Design. I build
+            AI voice agents, WhatsApp chatbots, n8n automation workflows, CRM dashboards and websites that help
+            businesses respond faster, follow up on every lead and save hours of manual work.</p>
+          <p class="mt-3 text-neutral-700 leading-relaxed">My background is in data analysis (Power BI, Excel, SQL), so
+            everything I build is clear, measurable and easy to use for your team.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="https://wa.me/918329154191?text=Hi%20Akshay%2C%20I%20want%20to%20discuss%20a%20project."
+              target="_blank" rel="noopener" class="btn btn-primary">Chat on WhatsApp</a>
+            <a href="https://jonethan-design.netlify.app/" target="_blank" rel="noopener" class="btn btn-ghost">View Old
+              Portfolio ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-16 sm:py-24 bg-blush scroll-mt-16">
+      <div class="mx-auto max-w-3xl px-5">
+        <div class="text-center reveal">
+          <p class="text-accentdk font-bold tracking-widest text-xs sm:text-sm uppercase">Contact</p>
+          <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold text-plum">Let's build something <span
+              class="grad-text">that works</span></h2>
+          <p class="mt-3 text-neutral-700">Tell us what you need and we'll reply on WhatsApp.</p>
+          <!-- Social links -->
+          <div class="mt-5 flex items-center justify-center gap-3">
+            <a href="https://www.instagram.com/jonethan.desigen/" target="_blank" rel="noopener noreferrer"
+              aria-label="Follow Jonethan Design on Instagram"
+              class="inline-flex items-center gap-2 rounded-full border-2 border-blazer bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-plum shadow-sm hover:border-accent hover:text-accent transition">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://www.linkedin.com/in/akshay-kale-79a506222" target="_blank" rel="noopener noreferrer"
+              aria-label="Connect with Akshay Kale on LinkedIn"
+              class="inline-flex items-center gap-2 rounded-full border-2 border-blazer bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-plum shadow-sm hover:border-accent hover:text-accent transition">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+        <form id="contactForm" class="mt-8 glass rounded-[2rem] p-6 sm:p-9 shadow-xl shadow-rose/20 reveal">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block text-sm font-semibold text-plum">Your name
+              <input id="fName" required type="text" autocomplete="name" placeholder="Akshay / Company"
+                class="mt-1.5 w-full rounded-xl border-2 border-blazer bg-white px-4 py-3 font-medium">
+            </label>
+            <label class="block text-sm font-semibold text-plum">Phone / WhatsApp number
+              <input id="fPhone" required type="tel" autocomplete="tel" placeholder="+91 83291 54191"
+                class="mt-1.5 w-full rounded-xl border-2 border-blazer bg-white px-4 py-3 font-medium">
+            </label>
+          </div>
+          <div class="mt-4">
+            <label class="block text-sm font-semibold text-plum">What do you need?
+              <select id="fType" class="mt-1.5 w-full rounded-xl border-2 border-blazer bg-white px-4 py-3 font-medium">
+                <option>Dashboard &amp; CRM</option>
+                <option>AI Automation &amp; Chatbot</option>
+                <option>Website</option>
+                <option>App Development</option>
+                <option>Software Development</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+          </div>
+          <label class="block text-sm font-semibold text-plum mt-4">Tell us about your business / project
+            <textarea id="fMsg" rows="4" required
+              placeholder="Describe what you need, current bottlenecks, or project goals..."
+              class="mt-1.5 w-full rounded-xl border-2 border-blazer bg-white px-4 py-3 font-medium"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary w-full mt-6 text-base">Send on WhatsApp</button>
+          <p class="mt-3 text-xs text-neutral-500 text-center">This opens WhatsApp with your message ready to send.</p>
+        </form>
+        <p class="mt-6 text-center text-xs sm:text-sm text-neutral-600 font-medium">Based in Virar, Maharashtra, India |
+          Working remotely with clients across India and worldwide.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-plum text-white py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/15 text-sm">
+        <div class="flex flex-col items-center md:items-start gap-1.5 text-center md:text-left">
+          <p class="font-extrabold text-base flex items-center gap-2.5">
+            <img src="assets/brand/logo-icon.svg" alt="" width="32" height="32" class="w-8 h-8 rounded-lg">
+            <span>Jonethan<span style="color:#E9BFBF">.</span>Automation <span style="color:#E9BFBF">&amp;</span>
+              Design</span>
+          </p>
+          <p class="text-xs text-white/60">AI Voice Agents, Chatbots, CRM Dashboards &amp; Modern Websites</p>
+        </div>
+
+        <div class="text-center px-4 max-w-md">
+          <p class="text-xs sm:text-sm text-white/85 font-medium">Based in Virar, Maharashtra, India</p>
+          <p class="text-[11px] sm:text-xs text-white/60 mt-0.5">Working remotely with clients across India and
+            worldwide</p>
+        </div>
+
+        <!-- Two matching stacked pill buttons -->
+        <div class="flex flex-col gap-2.5 items-center md:items-end">
+          <a href="tel:+918329154191" class="footer-btn footer-btn-call" aria-label="Call +91 8329154191">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>Call Now</span>
+          </a>
+          <a href="https://wa.me/918329154191" target="_blank" rel="noopener" class="footer-btn footer-btn-wa"
+            aria-label="Chat on WhatsApp">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
+              <path
+                d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 22a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 22 12c0 5.5-4.5 10-10 10zm5.5-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.8 3.8 0 0 0-1.2 2.8c0 1.7 1.2 3.3 1.4 3.5s2.4 3.7 5.8 5.1c2.2.9 3 1 4 .8.7-.1 1.8-.7 2-1.4s.3-1.3.2-1.4-.3-.2-.6-.4z" />
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Part 3: Professional 3-part bottom bar -->
+      <div class="pt-8 flex flex-col sm:grid sm:grid-cols-3 items-center text-xs text-white/70 gap-3.5 sm:gap-0">
+        <div class="text-center sm:text-left">
+          <a href="privacy-policy.html" class="hover:text-white hover:underline transition">Privacy Policy</a>
+        </div>
+        <div class="text-center">
+          <a href="#top" class="hover:text-white hover:underline transition inline-flex items-center gap-1">Back to top
+            ↑</a>
+        </div>
+        <div class="text-center sm:text-right">
+          <p>© <span id="yr">2026</span> Akshay Kale. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-hidden="true">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <script>
+    /* ===================== DATA ===================== */
+    const V = (name, label) => ({ src: `assets/videos/${name}.mp4`, poster: `assets/posters/${name}.jpg`, label });
+    const PORTFOLIO = 'https://jonethan-design.netlify.app/';
+
+    const CATS = {
+      crm: {
+        kicker: '01 · Dashboard & CRM',
+        title: 'Dashboard & CRM',
+        lead: 'Custom dashboards and CRM systems that give you one clear view of leads, sales and team performance.',
+        projects: [
+          {
+            title: 'StayDesk: AI Booking & Reputation CRM',
+            tag: 'Hospitality · Short-stay rentals · n8n',
+            summary: 'A booking CRM for a short-stay property business, with AI agents on n8n handling enquiries, voice calls, follow-ups and reviews.',
+            built: 'We built a dashboard for a vacation-rental business and connected it to multi-step AI workflows on n8n. Enquiries from WhatsApp, Instagram, Meta Ads and voice calls land in one place, get qualified automatically and move through to confirmed bookings.',
+            features: [
+              'Bookings table with guest, channel (WhatsApp, Instagram, Meta Ads, Voice, Direct), property and check-in / check-out dates',
+              'Lead pipeline: enquiry, qualified, availability check, awaiting payment and converted',
+              'Voice calls view with recent calls and a call-intent breakdown',
+              'Properties page with availability, occupancy, rating and price per night',
+              'Follow-up queue so no lead is missed',
+              'Reviews & Reputation: AI-drafted replies, with negative reviews flagged for staff approval',
+              'AI pricing and support sections, plus search across guests, bookings and properties',
+              'Automation engine built on n8n with multiple AI agent workflows'
+            ],
+            tech: ['n8n', 'AI agents (LLM)', 'Webhooks', 'WhatsApp', 'Voice AI', 'Web dashboard'],
+            note: 'Demo with sample data, recorded on a live screen.',
+            videos: [V('staydesk-ai-crm', 'Dashboard + n8n workflows')],
+            links: []
+          },
+          {
+            title: 'EstateFlow CRM',
+            tag: 'Real estate · Channel Partner Sales OS',
+            summary: 'A role-based CRM for real estate channel partners, covering the full journey from first enquiry to booking and brokerage.',
+            built: 'We built a complete sales operating system for a real estate channel partner team. Admins, managers and executives each get their own view. Executives get a daily call workspace, while managers and admins see live performance, pipeline and bookings in one dashboard.',
+            features: [
+              'Admin, Manager and Executive views',
+              'Live dashboard: total, new and open leads, follow-ups due, site visits, bookings, closed/won, lost leads and conversion rate',
+              'Lead pipeline and lead-source breakdown',
+              'Builder-wise performance and monthly bookings',
+              'Executive daily call workspace with follow-ups and callbacks',
+              'Customer directory, builders and projects catalog',
+              'Site visits, bookings, closures and brokerage tracking',
+              'Reports: marketing ROI, executive leaderboard, builder conversion, brokerage receivables ageing',
+              'Team management and integrations page',
+              'Integration-ready: WhatsApp Cloud API / WATI, Exotel / Tata telephony, MagicBricks and 99acres webhooks, Meta Lead Ads'
+            ],
+            tech: ['HTML', 'CSS', 'JavaScript', 'Role-based access', 'Webhooks', 'WhatsApp API', 'Telephony (CTI)'],
+            note: 'Demo build with sample data. Connectors are shown with simulated responses and plug into the client\'s own accounts at onboarding.',
+            videos: [V('estateflow-crm-demo', 'Full demo'), V('estateflow-crm-walkthrough', 'Reports & integrations')],
+            links: []
+          },
+          {
+            title: 'QuickCart: Grocery Intelligence Dashboard',
+            tag: 'Quick commerce · Sales analytics',
+            summary: 'An interactive analytics dashboard that shows sales, products, customers and delivery performance for a grocery business.',
+            built: 'We built a single-page analytics dashboard that turns grocery order data into clear charts and KPIs, so owners can see what sells, when customers order and who keeps coming back.',
+            features: [
+              'KPI cards for sales, orders, customers, delivery time and repeat rate',
+              'Sales over time chart and payment mode split',
+              'Sales by category and orders by hour with peak-hour highlight',
+              'New vs repeat customer analysis',
+              'Separate views: sales, product, customer, repeat behaviour, delivery and location analysis',
+              'Date range filters',
+              '6 switchable colour themes including dark and light'
+            ],
+            tech: ['HTML', 'CSS', 'JavaScript', 'Interactive charts', 'Responsive UI'],
+            note: 'Demo with sample data.',
+            videos: [V('quickcart-dashboard', 'Dashboard demo')],
+            links: []
+          },
+          {
+            title: 'Agents + CRM System',
+            tag: 'Lead to customer automation',
+            image: 'assets/Screenshots/Agents + CRM System.jpeg',
+            summary: 'A system that turns leads into customers automatically, with AI agents and a CRM dashboard working together.',
+            built: 'An end-to-end setup where AI agents qualify new leads, follow up with them and answer customer queries, while everything is tracked from one dashboard.',
+            features: [
+              'Qualify leads automatically',
+              'Follow up with customers without manual effort',
+              'Handle customer queries',
+              'Manage everything from one dashboard'
+            ],
+            tech: ['AI agents', 'CRM dashboard', 'Automation workflows'],
+            note: '',
+            videos: [],
+            links: [{ label: 'Watch demo video ↗', url: 'https://drive.google.com/file/d/1ZsTNxgzb6gxuDOGt0-TAUVYxBcmQJjDx/view?usp=sharing' }]
+          },
+          {
+            title: 'Road Accident Analysis Dashboard',
+            tag: 'Power BI · Public safety analytics',
+            summary: 'An interactive road safety intelligence dashboard analyzing accident severity, casualty numbers, vehicle involvement and road conditions.',
+            built: 'We built a data analytics dashboard in Power BI to analyze traffic incidents and casualties across different road conditions, vehicle types, speed limits and times of day, delivering clear safety metrics.',
+            features: [
+              'KPI cards tracking total casualties, serious injuries and fatal incidents vs previous year',
+              'Casualties breakdown by vehicle type: cars, motorcycles, buses and heavy vehicles',
+              'Accident distribution by road type, speed limit and road surface conditions',
+              'Time-of-day and day-of-week incident frequency heatmaps highlighting peak risk periods',
+              'Urban vs rural accident location breakdown with severity ratios',
+              'Interactive slicers for date ranges, weather conditions and daylight levels'
+            ],
+            tech: ['Power BI', 'Data Analysis', 'DAX', 'Excel', 'Interactive KPIs'],
+            note: 'Interactive analytics dashboard recorded on a live screen.',
+            videos: [
+              {
+                src: 'project-videos/WhatsApp Video 2026-11-03 at 1.06.47 PM.mp4',
+                poster: 'assets/Screenshots/Road accedant dashboard.png',
+                label: 'Dashboard Walkthrough'
+              }
+            ],
+            links: []
+          },
+          {
+            title: 'Olympics Data Analysis Dashboard',
+            tag: 'Power BI · Sports analytics · SQL',
+            summary: 'A sports intelligence dashboard analyzing 120 years of Olympic history, country medal tallies, athlete demographics and sport participation.',
+            built: 'We built an Olympic historical data analytics dashboard in Power BI and SQL, transforming over a century of games records into visual insights covering athlete demographics, participation trends and country rankings.',
+            features: [
+              'All-time historical medal tally (Gold, Silver, Bronze) with country rankings',
+              'Longitudinal trend analysis of athlete participation and participating nations',
+              'Gender participation evolution over 120 years of Olympic history',
+              'Sport-wise and event-wise medal distribution across Summer and Winter editions',
+              'Athlete performance metrics by age, height, weight and multi-medalists',
+              'Interactive filters for Olympic year, season, nation and sports category'
+            ],
+            tech: ['Power BI', 'SQL', 'Data Analytics', 'Excel', 'Sports Intelligence'],
+            note: 'Historical dataset analytics dashboard recorded on a live screen.',
+            videos: [
+              {
+                src: 'project-videos/WhatsApp Video 2026-11-03 at 1.06.47 PM (1).mp4',
+                poster: 'assets/Screenshots/Olympics Data Analysis.png',
+                label: 'Dashboard Walkthrough'
+              }
+            ],
+            links: []
+          },
+          {
+            title: 'E-Commerce Analytics Dashboard',
+            tag: 'Power BI · Retail & revenue intelligence',
+            summary: 'An executive e-commerce analytics dashboard tracking sales revenue, order volumes, customer segments, profit margins and regional market trends.',
+            built: 'We built an online retail sales intelligence dashboard providing visibility into revenue performance, order volume, product category shares, regional customer distribution and profit margins.',
+            features: [
+              'Executive KPI summary: total sales revenue, profit, units sold and average order value',
+              'Monthly and quarterly revenue tracking with sales trend analysis',
+              'Category and sub-category sales distribution with top-selling product rankings',
+              'Regional sales map breakdown by state, city and preferred shipping mode',
+              'Customer segmentation analysis across consumer, corporate and home office groups',
+              'Interactive drill-down filters by year, quarter, product line and geographical market'
+            ],
+            tech: ['Power BI', 'E-commerce Analytics', 'DAX', 'Excel', 'Sales KPIs'],
+            note: 'Retail analytics dashboard recorded on a live screen.',
+            videos: [
+              {
+                src: 'project-videos/WhatsApp Video 2026-11-03 at 1.06.48 PM.mp4',
+                poster: 'assets/Screenshots/E-commers.png',
+                label: 'Dashboard Walkthrough'
+              }
+            ],
+            links: []
+          }
+        ]
+      },
+
+      ai: {
+        kicker: '02 · AI Automation & Chatbot',
+        title: 'AI Automation & Chatbot',
+        lead: 'Voice agents, assistants and workflows that handle calls, follow-ups and lead generation around the clock.',
+        projects: [
+          {
+            title: 'AI Payment Follow-up Agent',
+            tag: 'AI voice · Google Sheets · Apps Script',
+            summary: 'An AI voice system that calls customers about pending payments and logs every response automatically.',
+            built: 'We built an automated payment follow-up system. The AI voice agent makes the calls, captures what the customer says, and a Google Sheets CRM powered by Apps Script records the payment status and promised date for every invoice.',
+            features: [
+              'Automated AI payment follow-up calls',
+              'Captures customer responses, payment status and promised dates',
+              'Logs every call against the right invoice row, with no wrong-row overwrites',
+              'Multiple calls can run safely at the same time',
+              'Every call is linked with a unique attempt ID, with a backup interaction ID',
+              'Duplicate webhooks are ignored and final results are processed only once'
+            ],
+            tech: ['AI voice agent', 'Sarvam AI', 'Google Sheets', 'Google Apps Script', 'JavaScript', 'Webhooks'],
+            note: '',
+            videos: [V('payment-followup-backend', 'Sheet + Apps Script backend')],
+            links: [{ label: 'Watch voice demo ↗', url: 'https://drive.google.com/file/d/1OHGnjulrEoq3TXRJzOQmku0WuuMGlZnK/view?usp=sharing' }]
+          },
+          {
+            title: 'Reddit Lead Hunter',
+            tag: 'n8n · Lead generation',
+            image: 'assets/Screenshots/reddit leadHunt.png',
+            summary: 'An n8n automation that finds relevant Reddit posts every 15 minutes and sends only the qualified leads to Google Sheets.',
+            built: 'We built an always-on lead hunting workflow. It scans Reddit on a schedule, filters posts for relevance and pushes qualified leads into a Google Sheet, ready for outreach.',
+            features: [
+              'Runs automatically every 15 minutes',
+              'Finds relevant Reddit posts and potential leads',
+              'Filters out irrelevant posts',
+              'Sends only qualified leads to Google Sheets'
+            ],
+            tech: ['n8n', 'Reddit', 'Google Sheets', 'Scheduling', 'Filtering logic'],
+            note: '',
+            videos: [],
+            links: [{ label: 'Open workflow + Sheets output ↗', url: 'https://drive.google.com/drive/folders/1klaG2pMKeS6OBcLrUh9k5mPOO7WpVP-O?usp=sharing' }]
+          },
+          {
+            title: 'Roxy AI Assistant',
+            tag: 'Real-time voice assistant',
+            summary: 'A conversational AI assistant that listens, thinks and talks back in real time on desktop and mobile.',
+            built: 'We built a voice-first AI assistant with a live interface that shows when it is listening and when it is talking back. It is designed to feel personal, with memory and emotional awareness.',
+            features: [
+              'Real-time two-way voice conversation',
+              'Live visual states for listening and talking back',
+              'Memory persistence and emotionally intelligent responses',
+              'Separate tabs for Core, Language, Reminders and Docs',
+              'Works on desktop and mobile'
+            ],
+            tech: ['Real-time voice', 'PCM16 audio streaming', 'Web app', 'LLM', 'Multilingual'],
+            note: '',
+            videos: [V('roxy-desktop', 'Desktop'), V('roxy-mobile', 'Mobile')],
+            links: [{ label: 'Watch full demo ↗', url: 'https://drive.google.com/file/d/1mSxG0DaXWam2xZnYPMNa6mbxFOw1SVP3/view?usp=sharing' }]
+          },
+          {
+            title: 'Hinglish Voice Agent: Recruitment & Clinic',
+            tag: 'ElevenLabs · Hindi + English',
+            summary: 'A natural-sounding voice agent that greets callers in Hindi and English and handles job-application and clinic enquiries.',
+            built: 'We configured and tested a conversational voice agent that talks the way customers do, mixing Hindi and English. It handles hiring conversations and dental clinic assistance flows, with every call stored in the call history.',
+            features: [
+              'Natural Hindi-English (Hinglish) conversation',
+              'Recruitment assistant: greeting, job application questions, BPO roles',
+              'Dental clinic assistance flow',
+              'Live call transcript and conversation history',
+              'Test the agent by voice or chat before going live'
+            ],
+            tech: ['ElevenLabs Agents', 'Voice AI', 'LLM prompts', 'Hindi + English'],
+            note: '',
+            videos: [V('voice-agent-recruitment', 'Call demo')],
+            links: []
+          },
+          {
+            title: 'Seller Partner Voice Agent',
+            tag: 'ElevenLabs · E-commerce',
+            summary: 'A Hinglish voice agent that explains an e-commerce seller growth program and answers questions about services and charges.',
+            built: 'We built a sales-style voice agent for an e-commerce services team. It introduces the partner program, explains account management, product listing, catalog and ads support, and handles follow-up questions live.',
+            features: [
+              'Warm Hindi-English introduction and pitch',
+              'Explains account management, listing, catalog and ads services',
+              'Answers customer questions about charges and next steps',
+              'Live transcript while the call is running'
+            ],
+            tech: ['ElevenLabs Agents', 'Voice AI', 'Prompt design', 'Hindi + English'],
+            note: '',
+            videos: [V('voice-agent-seller-partner', 'Call demo')],
+            links: []
+          },
+          {
+            title: 'Coaching Institute Voice Agent',
+            tag: 'Dograh · Inbound sales agent',
+            summary: 'A workflow-based voice agent named Sam that talks to coaching institute owners about AI automation for fees, attendance and enquiries.',
+            built: 'We built an inbound call agent on Dograh. Sam collects the caller\'s name, asks about their challenges, explains how AI automation can help and moves through a structured conversation flow, with live transcript and tool calls.',
+            features: [
+              'Multi-step conversation workflow with tool calls between stages',
+              'Handles unclear audio by politely asking the caller to repeat',
+              'Pitches fee and attendance reminders, WhatsApp follow-ups and 24/7 enquiry handling',
+              'Live transcript with response timing',
+              'Test by audio, chat or phone call'
+            ],
+            tech: ['Dograh', 'Voice AI', 'Workflow builder', 'LLM', 'Tool calling'],
+            note: '',
+            videos: [V('voice-agent-coaching', 'Call demo')],
+            links: []
+          }
+        ]
+      },
+
+      web: {
+        kicker: '03 · Website',
+        title: 'Website',
+        lead: 'Modern, fast websites and chatbot interfaces built for real businesses. Every project below is live on the portfolio.',
+        projects: [
+          {
+            title: 'Jonethan.Design Portfolio',
+            tag: 'Website + AI Chatbot',
+            image: 'assets/Screenshots/Jonethan.Design Portfolio.png',
+            summary: 'A premium portfolio website with an AI chat assistant, service sections, case studies and WhatsApp contact.',
+            built: 'Our own portfolio site, with editorial typography, glass-style UI and a built-in AI assistant that replies to visitors instantly.',
+            features: ['Service pillars: websites, chatbots and AI business solutions', 'Case study showcase with live links', 'Built-in AI chat assistant', 'WhatsApp, email and social contact options'],
+            tech: ['HTML', 'CSS', 'JavaScript', 'LLM chatbot', 'Netlify'],
+            note: '', videos: [],
+            links: [{ label: 'Visit live site ↗', url: PORTFOLIO }]
+          },
+          {
+            title: 'Hope Nursing Bureau',
+            tag: 'Mumbai · Home healthcare',
+            logo: 'assets/logos/hope-nursing-bureau-full.png',
+            image: 'assets/Screenshots/Hope Nursing Bureau.png',
+            summary: 'A 24/7 home nursing and hospital staffing website with service pages, a booking form, WhatsApp contact and patient reviews.',
+            built: 'We built a trust-first, mobile-friendly website for a Mumbai nursing bureau. It explains every service clearly, shows how care works in 4 simple steps and lets families call, WhatsApp or book a service in seconds.',
+            features: [
+              'Service pages: home nursing care, ICU trained nurses, patient attendants / ward boys, ambulance service and medical equipment rental',
+              'Dedicated section for hospitals and clinics that need staff at short notice',
+              '"Why choose us" trust section and 4-step "how it works" flow',
+              'Patient reviews section',
+              'Booking form that requests a callback',
+              'Click-to-call and WhatsApp buttons on every screen',
+              'SEO-ready for Mumbai, Navi Mumbai, Thane and Panvel'
+            ],
+            tech: ['HTML', 'CSS', 'JavaScript', 'Booking form', 'WhatsApp click-to-chat', 'SEO', 'Netlify'],
+            note: '', videos: [],
+            links: [{ label: 'Visit live site ↗', url: 'https://hope-nursing-bureau.netlify.app' }]
+          },
+          {
+            title: 'NMP Homes',
+            tag: 'Dubai · Real estate · FinTech',
+            image: 'assets/Screenshots/NMP Homes.png',
+            summary: 'A Dubai lease-to-own platform with an interactive UI built around no banks, 0% interest and a low deposit.',
+            built: 'We designed a clear, interactive website that explains the lease-to-own model to buyers in Dubai and guides them toward an enquiry.',
+            features: ['Interactive lease-to-own UI', 'Clear value points: no banks, 0% interest, low deposit', 'Built to generate property enquiries'],
+            tech: ['HTML', 'CSS', 'JavaScript', 'Responsive design'],
+            note: '', videos: [],
+            links: [{ label: 'Open live demo ↗', url: 'project-html/index.html' }]
+          },
+          {
+            title: 'Drashti Real Estate',
+            tag: 'Navi Mumbai · Luxury real estate',
+            image: 'assets/Screenshots/Drashti Real Estate.png',
+            summary: 'A luxury real estate website for Navi Mumbai, designed around a dream-home search experience.',
+            built: 'We built a refined, premium website that presents luxury living in Navi Mumbai with strong visuals and a simple path to enquiry.',
+            features: ['Premium real estate UX design', 'Dream-home focused landing experience', 'Mobile-friendly layout'],
+            tech: ['HTML', 'CSS', 'JavaScript', 'UX design'],
+            note: '', videos: [],
+            links: [{ label: 'Open live demo ↗', url: 'project-html/Drashti-RealEstate (1).html' }]
+          },
+          {
+            title: 'Essel Estate Agent',
+            tag: 'Mumbai · Premium branding',
+            image: 'assets/Screenshots/Essel Estate Agent s.png',
+            summary: 'A premium Mumbai real estate site focused on branding and lead generation.',
+            built: 'We created a trustworthy, premium website for a Mumbai estate agent, with clear messaging to convert visitors into leads.',
+            features: ['Premium branding and visual identity', 'Lead generation focused layout', 'Trust-building copy and structure'],
+            tech: ['HTML', 'CSS', 'JavaScript', 'Branding'],
+            note: '', videos: [],
+            links: [{ label: 'Open live demo ↗', url: 'project-html/Essel-Estate-Agent.html' }]
+          },
+          {
+            title: 'Cuts Clothing + Zoya AI',
+            tag: 'E-commerce · AI shopping assistant',
+            image: 'assets/Screenshots/Cuts Clothing + Zoya AI.png',
+            summary: 'A fashion e-commerce experience with Zoya, an AI shopping concierge that helps with sizes and order tracking.',
+            built: 'We designed a smart shopping assistant for a clothing brand that answers sizing questions and tracks orders directly in the chat.',
+            features: ['AI shopping concierge', 'Size recommendations based on customer details', 'Order tracking in chat'],
+            tech: ['HTML', 'CSS', 'JavaScript', 'LLM chatbot'],
+            note: '', videos: [],
+            links: [{ label: 'Open live demo ↗', url: 'project-html/cuts_chatbot_demo.html' }]
+          },
+          {
+            title: 'Sophie AI Chatbot UI',
+            tag: 'Liquid Glass & Clear Glass designs',
+            image: 'assets/Screenshots/Sophie AI Chatbot UI.png',
+            summary: 'Two premium glass-style chatbot interfaces: Ocean Liquid Glass and Frosted Clear Glass.',
+            built: 'We designed two premium chatbot front-ends with glassmorphism, depth and smooth motion, so the assistant feels as polished as the brand.',
+            features: ['Ocean Liquid Glass theme', 'Frosted Clear Glass theme', 'Luxury UI with smooth animations'],
+            tech: ['HTML', 'CSS', 'JavaScript', 'Glassmorphism UI'],
+            note: '', videos: [],
+            links: [{ label: 'Open live demo ↗', url: 'project-html/sophie_liquid_glass_chatbot.html' }]
+          }
+        ]
+      }
+    };
+
+    /* ===================== UI ===================== */
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const panel = $('#panel'), cardsEl = $('#cards');
+    let activeCat = null, lastFocus = null;
+
+    /* Mobile menu */
+    const menuBtn = $('#menuBtn'), mobileMenu = $('#mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    $$('#mobileMenu a').forEach(a => a.addEventListener('click', () => { mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); }));
+
+    /* Reveal on scroll */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .15 });
+    $$('.reveal').forEach(el => io.observe(el));
+
+    /* Signboards drop-in */
+    const boardIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const s = e.target;
+          s.classList.add('in');
+          const delay = parseFloat(getComputedStyle(s).getPropertyValue('--d')) || 0;
+          setTimeout(() => { s.classList.remove('in'); s.classList.add('settled'); }, (delay + 1) * 1000);
+          boardIO.unobserve(s);
+        }
+      });
+    }, { threshold: .35 });
+    $$('.sign').forEach(s => boardIO.observe(s));
+
+    /* Open category panel */
+    function openCat(key) {
+      const c = CATS[key];
+      activeCat = key;
+      $$('.sign').forEach(s => { const on = s.dataset.cat === key; s.classList.toggle('active', on); s.setAttribute('aria-expanded', String(on)); });
+      $('#panelKicker').textContent = c.kicker;
+      $('#panelTitle').textContent = c.title;
+      $('#panelLead').textContent = c.lead;
+      cardsEl.innerHTML = c.projects.map((p, i) => {
+        const fallback = `<div class="px-6 text-center flex flex-col items-center gap-3"${p.image ? ' style="display:none"' : ''}>${p.logo ? `<img src="${p.logo}" alt="" class="!h-16 !w-auto !object-contain bg-white/80 rounded-xl p-2" style="width:auto">` : `<div class="mono" style="background:linear-gradient(135deg,${MONO[i % MONO.length][0]},${MONO[i % MONO.length][1]})" aria-hidden="true">${initials(p.title)}</div>`}<p class="text-xs font-bold tracking-widest text-accentdk uppercase">${c.title}</p></div>`;
+        const thumb = p.videos.length
+          ? `<img src="${p.videos[0].poster}" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#A93E61"><path d="M8 5v14l11-7z"/></svg></span>`
+          : (p.image
+            ? `<img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.nextElementSibling.style.display='flex';this.remove();">${fallback}`
+            : fallback);
+        return `<button type="button" class="proj-card" data-i="${i}" aria-label="Open details for ${p.title}">
+      <div class="proj-thumb">${thumb}</div>
+      <div class="p-5 flex flex-col gap-3 flex-1">
+        <div><h4 class="text-lg font-extrabold text-plum leading-snug">${p.title}</h4><p class="text-xs font-semibold text-accentdk mt-1">${p.tag}</p></div>
+        <p class="text-sm text-neutral-700 leading-relaxed">${p.summary}</p>
+        <div class="flex flex-wrap gap-1.5 mt-auto">${p.tech.slice(0, 4).map(t => `<span class="badge">${t}</span>`).join('')}</div>
+        <span class="text-sm font-bold text-accentdk">View details →</span>
+      </div>
+    </button>`;
+      }).join('');
+      panel.classList.remove('open'); void panel.offsetWidth; panel.classList.add('open');
+      setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    }
+    $$('.sign').forEach(s => s.addEventListener('click', () => openCat(s.dataset.cat)));
+    $('#panelClose').addEventListener('click', () => {
+      panel.classList.remove('open'); activeCat = null;
+      $$('.sign').forEach(s => { s.classList.remove('active'); s.setAttribute('aria-expanded', 'false'); });
+      $('#boards').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    cardsEl.addEventListener('click', e => {
+      const b = e.target.closest('.proj-card'); if (!b) return;
+      openModal(activeCat, +b.dataset.i, b);
+    });
+
+    /* Modal */
+    const modal = $('#modal'), modalCard = $('#modalCard');
+    function openModal(cat, i, trigger) {
+      const p = CATS[cat].projects[i];
+      lastFocus = trigger || document.activeElement;
+      const hasV = p.videos.length > 0;
+      modalCard.innerHTML = `
+    <div class="flex items-start justify-between gap-4 p-5 sm:p-7 border-b border-blush2">
+      <div><p class="text-xs font-bold tracking-widest text-accentdk uppercase">${CATS[cat].title}</p>
+      <h3 id="mTitle" class="text-xl sm:text-3xl font-extrabold text-plum mt-1">${p.title}</h3>
+      <p class="text-sm font-semibold text-accentdk mt-1">${p.tag}</p></div>
+      <button id="mClose" class="shrink-0 w-10 h-10 rounded-full bg-blush2 text-plum font-bold text-lg" aria-label="Close details">✕</button>
+    </div>
+    ${hasV ? `<div class="vid-box"><video id="mVideo" controls playsinline preload="metadata" poster="${p.videos[0].poster}" src="${p.videos[0].src}"></video></div>
+    ${p.videos.length > 1 ? `<div class="flex flex-wrap gap-2 px-5 sm:px-7 pt-4" role="tablist" aria-label="Demo videos">${p.videos.map((v, k) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${k === 0}">${v.label}</button>`).join('')}</div>` : ''}` : ''}
+    <div class="p-5 sm:p-7 grid gap-6">
+      <div><h4 class="font-extrabold text-plum">What we built</h4><p class="mt-2 text-neutral-700 leading-relaxed">${p.built}</p></div>
+      <div><h4 class="font-extrabold text-plum">Key features</h4>
+        <ul class="mt-2 grid gap-2 text-neutral-700 text-sm sm:text-base">${p.features.map(f => `<li class="flex gap-2"><span class="text-accent font-extrabold">✓</span><span>${f}</span></li>`).join('')}</ul></div>
+      <div><h4 class="font-extrabold text-plum">Tech &amp; tools</h4><div class="mt-2 flex flex-wrap gap-2">${p.tech.map(t => `<span class="badge badge-dark">${t}</span>`).join('')}</div></div>
+      ${p.note ? `<p class="text-xs text-neutral-500 bg-blush rounded-xl p-3">${p.note}</p>` : ''}
+      <div class="flex flex-wrap gap-3">
+        ${p.links.map(l => `<a class="btn btn-primary" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}
+        <a class="btn btn-ghost" href="https://wa.me/918329154191?text=${encodeURIComponent('Hi Akshay, I liked ' + p.title + ' and want something similar.')}" target="_blank" rel="noopener">I want something similar</a>
+      </div>
+    </div>`;
+      modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      $('#mClose').focus();
+      $('#mClose').addEventListener('click', closeModal);
+      $$('.tab', modalCard).forEach(t => t.addEventListener('click', () => {
+        const v = p.videos[+t.dataset.k], vid = $('#mVideo');
+        $$('.tab', modalCard).forEach(x => x.setAttribute('aria-selected', String(x === t)));
+        vid.pause(); vid.poster = v.poster; vid.src = v.src; vid.load();
+      }));
+    }
+    function closeModal() {
+      const vid = $('#mVideo'); if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
+      modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
+      modalCard.innerHTML = ''; document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    }
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      if (e.key === 'Tab' && modal.classList.contains('open')) {
+        const f = $$('button, a[href], video[controls]', modalCard).filter(x => !x.disabled);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    /* Logo carousel (add real logo files via the "logo" field) */
+    const BRANDS = [
+      { name: 'Hope Nursing Bureau', sub: 'Home healthcare · Mumbai', logo: 'assets/logos/hope-nursing-bureau-full.png' },
+      { name: 'NMP Homes', sub: 'Real estate · Dubai', logo: 'assets/logos/NPM Home real estate.png' },
+      { name: 'Drashti Real Estate', sub: 'Luxury homes · Navi Mumbai', logo: 'assets/logos/Drishti Real estate.png' },
+      { name: 'Essel Estate Agent', sub: 'Premium real estate · Mumbai', logo: 'assets/logos/Essel estate agent.png' },
+      { name: 'Cuts Clothing', sub: 'Fashion e-commerce + AI', logo: 'assets/logos/Cuts Clothing.png' },
+      { name: 'StayDesk', sub: 'Hospitality CRM', logo: 'assets/logos/StayDesk.png' },
+      { name: 'EstateFlow CRM', sub: 'Real estate CRM', logo: 'assets/logos/Estate Flow CRM.png' },
+      { name: 'QuickCart', sub: 'Grocery analytics', logo: 'assets/logos/QuackCart.png' },
+      { name: 'SRK Payment CRM', sub: 'AI payment follow-up', logo: 'assets/logos/SRK Industrial Cor..png' },
+      { name: 'Arham Oil', sub: 'Industrial robotics', logo: 'assets/logos/Arhom Industries.png' },
+      { name: 'Roxy AI', sub: 'Voice assistant', logo: 'assets/logos/Roxey AI.png' },
+      { name: 'Sophie AI', sub: 'Premium chatbot UI', logo: 'assets/logos/Sophie AI.png' }
+    ];
+    const MONO = [['#F0C4CA', '#C9577A'], ['#3B1D29', '#7A3A4D'], ['#E9BFBF', '#A93E61'], ['#D98FA0', '#8F3351'], ['#C9577A', '#3B1D29'], ['#F8DDE2', '#D98FA0']];
+    const initials = n => {
+      const w = n.replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean);
+      if (w.length > 1) return (w[0][0] + w[1][0]).toUpperCase();
+      const caps = w[0].match(/[A-Z]/g) || [];
+      return (caps.length > 1 ? caps[0] + caps[1] : w[0].slice(0, 2)).toUpperCase();
+    };
+    function logoTile(b, i, hidden) {
+      const m = MONO[i % MONO.length];
+      const mark = b.logo
+        ? `<img src="${b.logo}" alt="${hidden ? '' : b.name + ' logo'}" loading="lazy" decoding="async" onerror="this.onerror=null;var d=document.createElement('div');d.className='mono';d.style.background='linear-gradient(135deg,${m[0]},${m[1]})';d.setAttribute('aria-hidden','true');d.textContent='${initials(b.name)}';this.replaceWith(d);">`
+        : `<div class="mono" style="background:linear-gradient(135deg,${m[0]},${m[1]})" aria-hidden="true">${initials(b.name)}</div>`;
+      return `<li class="logo-tile" ${hidden ? 'aria-hidden="true"' : ''}><div class="logo-box">${mark}</div><div><p class="font-extrabold text-plum text-sm leading-tight">${b.name}</p><p class="text-[11px] text-neutral-500 mt-0.5">${b.sub}</p></div></li>`;
+    }
+    const groupA = BRANDS.map((b, i) => logoTile(b, i, false)).join('');
+    const groupB = BRANDS.map((b, i) => logoTile(b, i, true)).join('');
+    $('#logoTrack').innerHTML = `<ul class="marquee-group">${groupA}</ul><ul class="marquee-group" aria-hidden="true">${groupB}</ul>`;
+
+    /* Contact form -> WhatsApp */
+    $('#contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('#fName').value.trim();
+      const phone = $('#fPhone').value.trim();
+      const type = $('#fType').value;
+      const msgText = $('#fMsg').value.trim();
+
+      if (!name || !phone || !msgText) {
+        alert('Please fill in your name, phone number, and project details.');
+        return;
+      }
+
+      const msg = `Hi Akshay, I'm ${name}.\nPhone: ${phone}\nI need: ${type}\n\n${msgText}`;
+      window.open('https://wa.me/918329154191?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+    $('#yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
