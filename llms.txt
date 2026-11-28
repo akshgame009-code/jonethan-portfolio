@@ -1,0 +1,38 @@
+# Jonethan.Automation & Design
+
+> AI voice agents, WhatsApp chatbots, n8n automation, CRM dashboards and business websites by Akshay Kale, based in Virar, Maharashtra, India. Working remotely across India and worldwide.
+
+## Services
+
+- [AI voice assistant (Sandy)](https://jonethan-portfolio.pages.dev/): a voice assistant that lives on a business website, explains the products or services, answers price and booking questions voice-to-voice, and collects customer details. Free 7-day pilot on the client's own website (100 voice minutes, no payment, no card details). After the pilot: setup Rs 20,000 one-time + Rs 5,999/month (400 voice minutes).
+- [Business websites](https://jonethan-portfolio.pages.dev/): complete, fast, mobile-friendly business websites from Rs 21,999 one-time, no monthly fee. Includes WhatsApp buttons, lead capture forms and CRM integration.
+- [WhatsApp chatbots](https://jonethan-portfolio.pages.dev/): chatbots that reply to customers, take enquiries and forward leads on WhatsApp.
+- [n8n automation workflows](https://jonethan-portfolio.pages.dev/): automations that connect a business's tools, follow up with leads and remove manual work.
+- [CRM dashboards](https://jonethan-portfolio.pages.dev/): dashboards for leads, follow-ups, site visits, sales pipeline and bookings.
+
+## Pricing
+
+- Business website: Rs 21,999 one-time, no monthly fee.
+- Sandy AI voice assistant: free 7-day pilot (100 voice minutes); then setup Rs 20,000 + Rs 5,999/month (400 minutes).
+- International clients: setup $200 / AED 750, monthly from $55 / AED 200.
+
+## Live demos
+
+- [KALA — House of Sarees, 3D scroll saree website](https://astounding-baklava-08d345.netlify.app/): a cinematic 3D-scroll storefront for a saree shop, with Try the Look bundles, The Rack, and the Sandy voice assistant.
+- [EstateFlow AI — Real Estate CRM & WhatsApp Automation](https://estateflow-ai-real-estate-crm-whatsapp-automation.ai.studio): a real-estate CRM where Sandy, the voice assistant, answers enquiries and explains the CRM by voice.
+
+## Who we work with
+
+Real estate agencies, healthcare and nursing bureaus, dental clinics, retail shops and saree shops, coaching classes and small, medium and large businesses across India and worldwide.
+
+## Areas served
+
+Virar, Nalasopara, Vasai, Naigaon, Mira Road, Bhayandar, Borivali, Dahisar, Mumbai — and remotely across India and worldwide.
+
+## Contact
+
+- WhatsApp: +91 83291 54191
+- Email: aksh.webdesignai@gmail.com
+- Instagram: @jonethan.desigen
+- Website: https://jonethan-portfolio.pages.dev/
+- Free 15-minute call, any day 11 AM – 9 PM IST.
